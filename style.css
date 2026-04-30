@@ -109,6 +109,32 @@ a {
     flex: 1;
 }
 
+.language-switcher {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 1.25rem;
+}
+
+.language-toggle {
+    min-width: 96px;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+}
+
+.language-option {
+    color: var(--text-secondary);
+    transition: color 0.3s ease;
+}
+
+.language-option.active {
+    color: var(--text-primary);
+}
+
+.language-divider {
+    color: var(--text-secondary);
+    opacity: 0.8;
+}
+
 .animate-text-gradient {
     font-size: 4rem;
     background: var(--gradient-1);
@@ -400,6 +426,10 @@ a {
     }
 
     .contact-links {
+        justify-content: center;
+    }
+
+    .language-switcher {
         justify-content: center;
     }
 

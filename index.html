@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Haoyang Lu - Fullstack Utvikler</title>
+    <title>Haoyang Lu - Fullstack Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -12,8 +12,6 @@
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    <!-- Placeholder for icons, relying on CSS or SVGs if this fails -->
-    <!-- Using CDN for FontAwesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
@@ -24,45 +22,48 @@
     <header class="hero">
         <div class="container mobile-stack">
             <div class="hero-text">
+                <div class="language-switcher">
+                    <button type="button" class="btn glass-btn language-toggle" id="language-toggle"
+                        aria-label="Switch language">
+                        <span class="language-option active" data-lang-option="no">NO</span>
+                        <span class="language-divider">/</span>
+                        <span class="language-option" data-lang-option="en">EN</span>
+                    </button>
+                </div>
                 <h1 class="animate-text-gradient">Haoyang Lu</h1>
-                <h2 class="subtitle">Fullstack-utvikler</h2>
-                <p class="bio">
-                    Engasjert utvikler med lidenskap for skalerbare løsninger.
-                    Spesialisert innen C#, Python, TypeScript og skyteknologi.
+                <h2 class="subtitle" data-i18n="hero.subtitle">Fullstack-utvikler</h2>
+                <p class="bio" data-i18n="hero.bio">
+                    Engasjert utvikler med lidenskap for skalerbare løsninger. Spesialisert innen C#, Python,
+                    TypeScript og skyteknologi.
                 </p>
                 <div class="contact-links">
                     <a href="mailto:luhaoyang1@gmail.com" class="btn glass-btn"><i class="fas fa-envelope"></i>
                         luhaoyang1@gmail.com</a>
                     <a href="tel:+4795366722" class="btn glass-btn"><i class="fas fa-phone"></i> +47 953 66 722</a>
-                    <span class="location glass-pill"><i class="fas fa-map-marker-alt"></i> Oslo/Langesund, Norge</span>
+                    <span class="location glass-pill"><i class="fas fa-map-marker-alt"></i> <span
+                            data-i18n="hero.location">Oslo/Langesund, Norge</span></span>
                 </div>
                 <div class="actions">
                     <a href="Haoyang%20Lu%20(CV).pdf" target="_blank" class="btn primary-btn glow-effect">
-                        <i class="fas fa-file-download"></i> Last ned CV
+                        <i class="fas fa-file-download"></i> <span data-i18n="hero.download">Last ned CV</span>
                     </a>
                 </div>
             </div>
-            <!-- Potentially add a profile image or abstract graphic here -->
             <div class="hero-visual">
                 <div class="code-block-decoration">
-                    <pre><code>const developer = {
-  name: "Haoyang Lu",
-  role: "Fullstack Developer",
-  location: "Oslo/Bamble",
-  skills: ["C#", "React", "Python", "TypeScript", "Elixir", "And more..."]
-};</code></pre>
+                    <pre><code></code></pre>
                 </div>
             </div>
         </div>
     </header>
 
     <main class="container">
-
         <section class="section">
-            <h3 class="section-title">Tekniske Ferdigheter</h3>
+            <h3 class="section-title" data-i18n="skills.title">Tekniske Ferdigheter</h3>
             <div class="skills-grid">
                 <div class="skill-category card glass-card">
-                    <h4><i class="fas fa-code"></i> Frontend & Mobil</h4>
+                    <h4><i class="fas fa-code"></i> <span data-i18n="skills.frontend.title">Frontend & Mobil</span>
+                    </h4>
                     <div class="tags">
                         <span>TypeScript</span>
                         <span>JavaScript</span>
@@ -72,7 +73,8 @@
                     </div>
                 </div>
                 <div class="skill-category card glass-card">
-                    <h4><i class="fas fa-server"></i> Backend & Core</h4>
+                    <h4><i class="fas fa-server"></i> <span data-i18n="skills.backend.title">Backend & Core</span>
+                    </h4>
                     <div class="tags">
                         <span>C# / .NET</span>
                         <span>Python</span>
@@ -82,10 +84,11 @@
                     </div>
                 </div>
                 <div class="skill-category card glass-card">
-                    <h4><i class="fas fa-terminal"></i> DevOps & Verktøy</h4>
+                    <h4><i class="fas fa-terminal"></i> <span data-i18n="skills.devops.title">DevOps & Verktøy</span>
+                    </h4>
                     <div class="tags">
                         <span>Linux / Ubuntu</span>
-                        <span>Git / Github</span>
+                        <span>Git / GitHub</span>
                         <span>Bash / Shell</span>
                         <span>PowerShell</span>
                     </div>
@@ -94,86 +97,101 @@
         </section>
 
         <section class="section">
-            <h3 class="section-title">Arbeidserfaring</h3>
+            <h3 class="section-title" data-i18n="experience.title">Arbeidserfaring</h3>
             <div class="timeline">
-
                 <div class="timeline-item glass-card">
-                    <div class="date">Mars 2025 - Okt 2025</div>
+                    <div class="date" data-i18n="experience.job1.date">Mars 2025 - Okt 2025</div>
                     <div class="content">
-                        <h3>Systemutvikler</h3>
+                        <h3 data-i18n="experience.job1.role">Systemutvikler</h3>
                         <h4>Liberty Now</h4>
-                        <p>Jobbet bredt med fullstack-utvikling, fra databasearkitektur til frontend-design. Ansvarlig
-                            for planlegging, design, implementering og testing.</p>
+                        <p data-i18n="experience.job1.summary">
+                            Jobbet bredt med fullstack-utvikling, fra databasearkitektur til frontend-design. Ansvarlig
+                            for planlegging, design, implementering og testing.
+                        </p>
                         <ul class="duties">
-                            <li><strong>Mobilutvikling:</strong> Utviklet og vedlikeholdt applikasjoner for iOS og
-                                Android ved bruk av TypeScript, React Native og Elixir.
-                                <br>(Project:Gamefication, Velferdsteknologi)
+                            <li data-i18n-html="experience.job1.duty1">
+                                <strong>Mobilutvikling:</strong> Utviklet og vedlikeholdt applikasjoner for iOS og
+                                Android ved bruk av TypeScript, React Native og Elixir.<br>(Prosjekt: Gamification,
+                                velferdsteknologi)
                             </li>
-                            <li><strong>Integrasjon & IoT:</strong> Designet backend-løsninger for kommunikasjon mellom
-                                mikrokontrollere og skysystemer (C#, Python).</li>
-                            <li><strong>DevOps:</strong> Konfigurerte Linux-servere og automatiserte driftsoppgaver med
-                                Bash-scripting.</li>
+                            <li data-i18n-html="experience.job1.duty2">
+                                <strong>Integrasjon & IoT:</strong> Designet backend-løsninger for kommunikasjon mellom
+                                mikrokontrollere og skysystemer (C#, Python).
+                            </li>
+                            <li data-i18n-html="experience.job1.duty3">
+                                <strong>DevOps:</strong> Konfigurerte Linux-servere og automatiserte driftsoppgaver med
+                                Bash-scripting.
+                            </li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="timeline-item glass-card">
-                    <div class="date">Aug 2024 - Des 2024</div>
+                    <div class="date" data-i18n="experience.job2.date">Aug 2024 - Des 2024</div>
                     <div class="content">
-                        <h3>Internship</h3>
+                        <h3 data-i18n="experience.job2.role">Internship</h3>
                         <h4>Liberty Now</h4>
-                        <p>Studentpraktikant med fokus på moderne teknologier.</p>
+                        <p data-i18n="experience.job2.summary">Studentpraktikant med fokus på moderne teknologier.</p>
                         <ul class="duties">
-                            <li>Utviklet regnskapintegrasjon nettside (C#, SQL)</li>
-                            <li>Laget rutiner for oppdatering for Gateway(Bash, Shell)</li>
+                            <li data-i18n="experience.job2.duty1">Utviklet nettside for regnskapsintegrasjon (C#, SQL)
+                            </li>
+                            <li data-i18n="experience.job2.duty2">Laget rutiner for oppdatering av gateway (Bash,
+                                Shell)</li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="timeline-item glass-card">
-                    <div class="date">Aug 2020 - Des 2025</div>
+                    <div class="date" data-i18n="experience.job3.date">Aug 2020 - Des 2025</div>
                     <div class="content">
-                        <h3>Serveringsmedarbeider (Tilkalling)</h3>
+                        <h3 data-i18n="experience.job3.role">Serveringsmedarbeider (Tilkalling)</h3>
                         <h4>Peking House Langesund</h4>
-                        <p>Utviklet sterke kommunikasjonsevner og effektivitet i travle perioder.</p>
+                        <p data-i18n="experience.job3.summary">
+                            Utviklet sterke kommunikasjonsevner og effektivitet i travle perioder.
+                        </p>
                         <ul class="duties">
-                            <li>Servere mat og drikke til kunder med fokus på god service og trivsel</li>
-                            <li>Sørge for at bord og lokalet holdes ryddig og presentabelt.</li>
-                            <li>Bistå kjøkkenet med forberedelse av råvarer og enkle matretter.</li>
+                            <li data-i18n="experience.job3.duty1">
+                                Servere mat og drikke til kunder med fokus på god service og trivsel
+                            </li>
+                            <li data-i18n="experience.job3.duty2">
+                                Sørge for at bord og lokalet holdes ryddig og presentabelt.
+                            </li>
+                            <li data-i18n="experience.job3.duty3">
+                                Bistå kjøkkenet med forberedelse av råvarer og enkle matretter.
+                            </li>
                         </ul>
                     </div>
                 </div>
-
             </div>
         </section>
 
         <section class="row-layout">
             <div class="col glass-card">
-                <h3 class="section-title small">Utdanning</h3>
+                <h3 class="section-title small" data-i18n="education.title">Utdanning</h3>
                 <div class="education-item">
                     <div class="year">2021 - 2024</div>
-                    <h4>Bachelor, IT og informasjonssystemer</h4>
-                    <p>USN (Bø i Telemark)</p>
+                    <h4 data-i18n="education.degree">Bachelor, IT og informasjonssystemer</h4>
+                    <p data-i18n="education.school">USN (Bø i Telemark)</p>
                 </div>
             </div>
 
             <div class="col glass-card">
-                <h3 class="section-title small">Språk</h3>
+                <h3 class="section-title small" data-i18n="languages.title">Språk</h3>
                 <ul class="language-list">
                     <li>
-                        <span>Norsk</span>
+                        <span data-i18n="languages.norwegian">Norsk</span>
                         <div class="progress-bar">
                             <div class="fill" style="width: 90%"></div>
                         </div>
                     </li>
                     <li>
-                        <span>Kinesisk (Morsmål)</span>
+                        <span data-i18n="languages.chinese">Kinesisk (Morsmål)</span>
                         <div class="progress-bar">
                             <div class="fill" style="width: 100%"></div>
                         </div>
                     </li>
                     <li>
-                        <span>Engelsk</span>
+                        <span data-i18n="languages.english">Engelsk</span>
                         <div class="progress-bar">
                             <div class="fill" style="width: 85%"></div>
                         </div>
@@ -183,13 +201,11 @@
         </section>
 
         <footer class="footer">
-            <p>&copy; 2026 Haoyang Lu. Designet med moderne webteknologi.</p>
+            <p data-i18n-html="footer.text">&copy; 2026 Haoyang Lu. Designet med moderne webteknologi.</p>
         </footer>
-
     </main>
 
     <script>
-        // Simple animation on scroll
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
