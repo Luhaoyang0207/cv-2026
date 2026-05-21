@@ -133,7 +133,6 @@ let currentLanguage = 'no';
 let typewriterTimeoutId = null;
 
 document.addEventListener('DOMContentLoaded', () => {
-    initTiltEffect();
     initLanguageToggle();
     applyTranslations(currentLanguage);
 });
@@ -183,42 +182,6 @@ function updateLanguageToggleState(language) {
     document.querySelectorAll('[data-lang-option]').forEach(option => {
         option.classList.toggle('active', option.dataset.langOption === language);
     });
-}
-
-function initTiltEffect() {
-    const cards = document.querySelectorAll('.glass-card');
-
-    cards.forEach(card => {
-        card.addEventListener('mousemove', handleMouseMove);
-        card.addEventListener('mouseleave', handleMouseLeave);
-    });
-
-    function handleMouseMove(e) {
-        const card = this;
-        const cardRect = card.getBoundingClientRect();
-
-        // Calculate mouse position relative to the center of the card
-        const x = e.clientX - cardRect.left - cardRect.width / 2;
-        const y = e.clientY - cardRect.top - cardRect.height / 2;
-
-        // Calculate rotation (max 10 degrees)
-        const rotateX = (y / (cardRect.height / 2)) * -5;
-        const rotateY = (x / (cardRect.width / 2)) * 5;
-
-        // Apply transform
-        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-        card.style.transition = 'transform 0.1s ease';
-
-        // Add a subtle shine effect
-        const shine = `radial-gradient(circle at ${e.clientX - cardRect.left}px ${e.clientY - cardRect.top}px, rgba(255,255,255,0.1), transparent 40%)`;
-        card.style.backgroundImage = `linear-gradient(rgba(22, 27, 34, 0.7), rgba(22, 27, 34, 0.7)), ${shine}`;
-    }
-
-    function handleMouseLeave() {
-        this.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
-        this.style.transition = 'transform 0.5s ease';
-        this.style.backgroundImage = ''; // Reset background
-    }
 }
 
 function renderTypewriterText(language) {
