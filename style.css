@@ -26,6 +26,12 @@ body {
     min-height: 100vh;
 }
 
+header,
+main {
+    position: relative;
+    z-index: 1;
+}
+
 /* Background effects */
 .bg-gradient {
     position: fixed;
@@ -50,6 +56,33 @@ body {
     background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.05"/><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/></filter></svg>');
     z-index: -1;
     pointer-events: none;
+}
+
+.character-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.character {
+    position: absolute;
+    width: min(24vw, 340px);
+    max-width: 28vw;
+    height: auto;
+    opacity: 0.9;
+    filter: drop-shadow(0 24px 45px rgba(0, 0, 0, 0.5));
+}
+
+.character-omen {
+    top: 0;
+    left: 0;
+}
+
+.character-jett {
+    right: 0;
+    bottom: 0;
 }
 
 @keyframes rotate {
@@ -420,6 +453,22 @@ a {
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
+    .character {
+        width: min(58vw, 280px);
+        max-width: none;
+        opacity: 0.5;
+    }
+
+    .character-omen {
+        top: 0;
+        left: 0;
+    }
+
+    .character-jett {
+        right: 0;
+        bottom: 0;
+    }
+
     .hero .container {
         flex-direction: column;
         text-align: center;
