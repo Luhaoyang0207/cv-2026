@@ -56,3 +56,15 @@ Vite reports the generated JavaScript chunk is about 763 kB minified (205 kB gzi
 2. RED: `npm.cmd run test:run -- src/lib/particleSystem.test.ts` failed with `shouldRecreateParticleSystem is not a function`.
 3. GREEN: focused test passed with 2/2 tests after the helper and resize lifecycle were added.
 4. Final verification: `npm.cmd run test:run` passed (4 files, 11 tests); `npm.cmd run typecheck`, `npm.cmd run build`, and `git diff --check` passed.
+
+## Fix round 2 (line-resource ownership)
+
+- Added `createDisposalRegistry`, an idempotent reverse-order disposal registry used by the particle-scene setup.
+- The renderer, particle geometry/material, every `LineGeometry`, every `LineMaterial`, composer, and postprocessing passes are registered immediately after allocation. Each line geometry/material is therefore registered before `Line2` construction, `computeLineDistances`, or `scene.add` can throw.
+- The scene's shared cleanup invokes the registry for both construction exceptions and React unmount; the renderer context loss and canvas removal remain part of that same cleanup path.
+
+### Fix-round TDD evidence
+
+1. RED: added `src/lib/disposableRegistry.test.ts`; `npm.cmd run test:run -- src/lib/disposableRegistry.test.ts` failed because the registry module did not exist.
+2. GREEN: focused registry plus particle-quality tests passed (3/3).
+3. Final verification: `npm.cmd run test:run` passed (5 files, 12 tests); `npm.cmd run typecheck`, `npm.cmd run build`, and `git diff --check` passed.

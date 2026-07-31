@@ -12,6 +12,7 @@ Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the 
 - Added a `prefers-reduced-motion` hook that subscribes and cleans up its media-query listener.
 - Added the focused quality-contract test and verified the complete test suite, typecheck, and production build on 2026-07-31.
 - Fix round 1: particle buffer colors now render without material tinting, quality-boundary resizes rebuild the appropriate renderer/bloom tier, and one centralized idempotent disposal path covers both setup failures and React unmount.
+- Fix round 2: every disposable Three.js allocation is registered before its next setup operation, including each energy-line geometry/material before `Line2` construction or scene attachment. The central registry disposes in reverse ownership order exactly once.
 
 ## Next recommended task
 

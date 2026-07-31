@@ -11,6 +11,7 @@ import {
   shouldRecreateParticleSystem,
   type ParticleConfig,
 } from '../lib/particleSystem';
+import { createDisposalRegistry } from '../lib/disposableRegistry';
 
 export interface ParticleBackgroundProps {
   reducedMotion: boolean;
@@ -50,12 +51,10 @@ function createParticleScene(layer: HTMLDivElement, config: ParticleConfig): Par
   let renderer: THREE.WebGLRenderer | undefined;
   let canvas: HTMLCanvasElement | undefined;
   let composer: EffectComposer | undefined;
-  let particleGeometry: THREE.BufferGeometry | undefined;
-  let particleMaterial: THREE.PointsMaterial | undefined;
   let updatePointer: ((event: PointerEvent) => void) | undefined;
-  const lineGeometries: LineGeometry[] = [];
   const lineMaterials: LineMaterial[] = [];
   const lines: Line2[] = [];
+  const disposalRegistry = createDisposalRegistry();
 
   const dispose = () => {
     if (disposed) return;
@@ -63,19 +62,13 @@ function createParticleScene(layer: HTMLDivElement, config: ParticleConfig): Par
 
     window.cancelAnimationFrame(animationFrame);
     if (updatePointer) window.removeEventListener('pointermove', updatePointer);
-    particleGeometry?.dispose();
-    particleMaterial?.dispose();
-    lineGeometries.forEach((geometry) => geometry.dispose());
-    lineMaterials.forEach((material) => material.dispose());
-    composer?.passes.forEach((pass) => pass.dispose());
-    composer?.dispose();
-    renderer?.dispose();
+    disposalRegistry.dispose();
     renderer?.forceContextLoss();
     canvas?.remove();
   };
 
   try {
-    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+    renderer = disposalRegistry.track(new THREE.WebGLRenderer({ alpha: true, antialias: false }));
     canvas = renderer.domElement;
     canvas.className = 'particle-background-canvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -87,8 +80,7 @@ function createParticleScene(layer: HTMLDivElement, config: ParticleConfig): Par
     const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 400);
     camera.position.z = 120;
 
-    const geometry = new THREE.BufferGeometry();
-    particleGeometry = geometry;
+    const geometry = disposalRegistry.track(new THREE.BufferGeometry());
     const positions = new Float32Array(config.particles * 3);
     const originalPositions = new Float32Array(config.particles * 3);
     const colors = new Float32Array(config.particles * 3);
@@ -108,7 +100,7 @@ function createParticleScene(layer: HTMLDivElement, config: ParticleConfig): Par
 
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
-    const material = new THREE.PointsMaterial({
+    const material = disposalRegistry.track(new THREE.PointsMaterial({
       color: 0xffffff,
       size: 0.5,
       opacity: 0.2,
@@ -116,12 +108,11 @@ function createParticleScene(layer: HTMLDivElement, config: ParticleConfig): Par
       vertexColors: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
-    });
-    particleMaterial = material;
+    }));
     scene.add(new THREE.Points(geometry, material));
 
     for (let index = 0; index < config.lines; index += 1) {
-      const lineGeometry = new LineGeometry();
+      const lineGeometry = disposalRegistry.track(new LineGeometry());
       lineGeometry.setPositions([
         randomInRange(150),
         randomInRange(100),
@@ -130,7 +121,7 @@ function createParticleScene(layer: HTMLDivElement, config: ParticleConfig): Par
         randomInRange(100),
         randomInRange(160),
       ]);
-      const lineMaterial = new LineMaterial({
+      const lineMaterial = disposalRegistry.track(new LineMaterial({
         color: ENERGY_LINE_COLOR,
         linewidth: 0.7,
         transparent: true,
@@ -139,19 +130,20 @@ function createParticleScene(layer: HTMLDivElement, config: ParticleConfig): Par
         dashSize: 1.5,
         gapSize: 2.5,
         depthWrite: false,
-      });
+      }));
+      lineMaterials.push(lineMaterial);
       const line = new Line2(lineGeometry, lineMaterial);
       line.computeLineDistances();
       scene.add(line);
-      lineGeometries.push(lineGeometry);
-      lineMaterials.push(lineMaterial);
       lines.push(line);
     }
 
     if (config.bloom) {
-      composer = new EffectComposer(renderer);
-      composer.addPass(new RenderPass(scene, camera));
-      composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.8, 0.1, 1.0));
+      composer = disposalRegistry.track(new EffectComposer(renderer));
+      const renderPass = disposalRegistry.track(new RenderPass(scene, camera));
+      composer.addPass(renderPass);
+      const bloomPass = disposalRegistry.track(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.8, 0.1, 1.0));
+      composer.addPass(bloomPass);
     }
 
     const pointer = new THREE.Vector2(2, 2);
