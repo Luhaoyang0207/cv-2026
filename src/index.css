@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-space: #030014;
+  --color-drawer: #333333;
+  --color-acid: #CCFF00;
+  --color-energy: #88AAFF;
+  --font-display: "Anton", "Impact", "Arial Black", sans-serif;
+  --font-sans: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+
+::selection { background: #CCFF00; color: #000; }
+html { background: #030014; scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: #030014; color: white; }

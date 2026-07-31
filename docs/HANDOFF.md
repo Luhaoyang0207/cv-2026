@@ -4,6 +4,14 @@
 
 Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the supplied high-contrast portfolio blueprint, with Norwegian/English content and three replaceable project slots.
 
+## Task 1 foundation update
+
+- Added the Vite, React, TypeScript, Tailwind, and Vitest project foundation.
+- Added a typed bilingual portfolio data model with the verified CV contact details, work history, education, languages, and exactly three upcoming project placeholders.
+- The initial app mounts a semantic main element with the Norwegian portfolio name; later tasks will compose the page sections and interactions.
+- Verified with `npm.cmd run test:run`, `npm.cmd run typecheck`, and `npm.cmd run build` on 2026-07-31.
+- The user-owned `Haoyang Lu (CV).pdf` remains modified but unstaged and was not changed.
+
 ## What changed
 
 - Reviewed the latest one-page Norwegian CV and extracted its portrait for temporary visual exploration.
