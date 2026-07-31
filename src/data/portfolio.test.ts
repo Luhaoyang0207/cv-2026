@@ -22,4 +22,19 @@ describe('portfolioContent', () => {
       ]);
     }
   });
+
+  it('keeps upcoming project placeholders free of unprovided technology and category claims', () => {
+    for (const locale of ['no', 'en'] as const) {
+      const upcomingProjects = portfolioContent[locale].projects.items.filter(
+        (project) => project.status === 'upcoming',
+      );
+
+      expect(upcomingProjects).toHaveLength(3);
+      expect(
+        upcomingProjects.every(
+          (project) => project.category === '' && project.technologies.length === 0,
+        ),
+      ).toBe(true);
+    }
+  });
 });

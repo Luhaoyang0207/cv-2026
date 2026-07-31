@@ -8,6 +8,8 @@ Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the 
 
 - Added the Vite, React, TypeScript, Tailwind, and Vitest project foundation.
 - Added a typed bilingual portfolio data model with the verified CV contact details, work history, education, languages, and exactly three upcoming project placeholders.
+- Kept project placeholders neutral: their category and technology arrays are empty until real project material is supplied.
+- Added document-head loading for Anton, Space Grotesk, and IBM Plex Mono while preserving the theme fallback stacks.
 - The initial app mounts a semantic main element with the Norwegian portfolio name; later tasks will compose the page sections and interactions.
 - Verified with `npm.cmd run test:run`, `npm.cmd run typecheck`, and `npm.cmd run build` on 2026-07-31.
 - The user-owned `Haoyang Lu (CV).pdf` remains modified but unstaged and was not changed.
