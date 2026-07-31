@@ -1,14 +1,18 @@
 import resumeUrl from '../Haoyang Lu (CV).pdf?url';
 import { Header } from './components/Header';
+import { ParticleBackground } from './components/ParticleBackground';
 import { portfolioContent } from './data/portfolio';
 import { useLanguage } from './hooks/useLanguage';
+import { useReducedMotionPreference } from './hooks/useReducedMotionPreference';
 
 export default function App() {
   const { locale, toggleLocale } = useLanguage();
+  const reducedMotion = useReducedMotionPreference();
   const content = portfolioContent[locale];
 
   return (
     <>
+      <ParticleBackground reducedMotion={reducedMotion} />
       <Header
         content={content}
         locale={locale}

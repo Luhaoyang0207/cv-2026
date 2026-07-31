@@ -4,6 +4,18 @@
 
 Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the supplied high-contrast portfolio blueprint, with Norwegian/English content and three replaceable project slots.
 
+## Task 3 update
+
+- Added an adaptive Three.js decorative background with the exact desktop budget (15,000 particles, 530 energy lines, bloom) and mobile budget (3,500 particles, 120 lines, no bloom).
+- Added reduced-motion and unavailable-WebGL handling that renders only the CSS energy fallback.
+- The canvas is fixed, pointer-event transparent, and aria-hidden. Its lifecycle cancels frames, unregisters listeners, disposes Three.js geometry/material/composer/renderer resources, and removes the canvas on unmount.
+- Added a `prefers-reduced-motion` hook that subscribes and cleans up its media-query listener.
+- Added the focused quality-contract test and verified the complete test suite, typecheck, and production build on 2026-07-31.
+
+## Next recommended task
+
+Implement the visual hero and project section content, preserving the particle background as a decorative layer only.
+
 ## Task 2 update
 
 - Added a persistent Norwegian/English locale hook using the `haoyang-locale` localStorage key.
