@@ -4,6 +4,19 @@
 
 Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the supplied high-contrast portfolio blueprint, with Norwegian/English content and three replaceable project slots.
 
+## Task 2 update
+
+- Added a persistent Norwegian/English locale hook using the `haoyang-locale` localStorage key.
+- Invalid or missing stored locale values safely default to Norwegian; each locale change updates the document language and title.
+- Added the sticky high-contrast header with bilingual navigation anchors, language switch, resume link, and contact trigger.
+- Composed the app shell with semantic hero, projects, experience, and skills boundaries; detailed section content remains intentionally out of scope for this task.
+- Imported the user-owned PDF URL in `src/App.tsx` and passed it to `Header`; the PDF itself was not modified or staged.
+- Added focused hook/app integration tests and verified typecheck, full test suite, and production build on 2026-07-31.
+
+## Next recommended task
+
+Implement the visual hero and project section content while reusing `useLanguage`, `Header`, and the semantic section boundaries added in Task 2.
+
 ## Task 1 foundation update
 
 - Added the Vite, React, TypeScript, Tailwind, and Vitest project foundation.
