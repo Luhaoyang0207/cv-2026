@@ -43,3 +43,16 @@ Vite reports the generated JavaScript chunk is about 763 kB minified (205 kB gzi
 ## PDF safety
 
 `Haoyang Lu (CV).pdf` remains user-modified and was not changed or staged.
+
+## Fix round 1 (review findings)
+
+- Changed `PointsMaterial.color` from navy to white, so the existing per-particle navy-to-acid-lime buffer color interpolation is not multiplied down by a dark material tint.
+- Added `shouldRecreateParticleSystem` and used it from the resize handler. A resize across the 768px mobile/desktop boundary disposes the previous scene and creates the correct particle count, line count, and bloom configuration; same-quality resizes only resize the active scene.
+- Moved every created Three.js resource, the animation frame, pointer listener, and canvas reference behind one idempotent `dispose` function. Both the scene-creation `catch` and the effect cleanup use this teardown route; the outer effect additionally removes its resize listener.
+
+### Fix-round TDD evidence
+
+1. Added the quality-boundary behavior test first.
+2. RED: `npm.cmd run test:run -- src/lib/particleSystem.test.ts` failed with `shouldRecreateParticleSystem is not a function`.
+3. GREEN: focused test passed with 2/2 tests after the helper and resize lifecycle were added.
+4. Final verification: `npm.cmd run test:run` passed (4 files, 11 tests); `npm.cmd run typecheck`, `npm.cmd run build`, and `git diff --check` passed.

@@ -11,6 +11,7 @@ Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the 
 - The canvas is fixed, pointer-event transparent, and aria-hidden. Its lifecycle cancels frames, unregisters listeners, disposes Three.js geometry/material/composer/renderer resources, and removes the canvas on unmount.
 - Added a `prefers-reduced-motion` hook that subscribes and cleans up its media-query listener.
 - Added the focused quality-contract test and verified the complete test suite, typecheck, and production build on 2026-07-31.
+- Fix round 1: particle buffer colors now render without material tinting, quality-boundary resizes rebuild the appropriate renderer/bloom tier, and one centralized idempotent disposal path covers both setup failures and React unmount.
 
 ## Next recommended task
 

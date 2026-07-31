@@ -24,3 +24,10 @@ export function getParticleConfig(
 
   return { quality: 'desktop', particles: 15000, lines: 530, bloom: true };
 }
+
+export function shouldRecreateParticleSystem(previous: ParticleConfig, next: ParticleConfig) {
+  return previous.quality !== next.quality
+    || previous.particles !== next.particles
+    || previous.lines !== next.lines
+    || previous.bloom !== next.bloom;
+}
