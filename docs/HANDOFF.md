@@ -4,6 +4,18 @@
 
 Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the supplied high-contrast portfolio blueprint, with Norwegian/English content and three replaceable project slots.
 
+## Task 4 update
+
+- Extracted and visually checked the 308×461 RGB portrait from the user-owned CV into `src/assets/haoyang-lu-portrait.png`; the PDF was not changed.
+- Added `ScrambleText` with a four-second PURPOSE/IMPACT/INTENT rotation, an always-settled polite live-region label, and cleanup for its rotation and frame timers.
+- Added the layered Hero with a fading grayscale portrait, initials fallback on image errors, motion-safe character stagger, localized CV and projects actions, and a reduced-motion-safe transparent-stroke marquee.
+- Replaced the placeholder hero in `App` and added the responsive high-contrast styling.
+- Verified focused/full tests, typecheck, production build, and whitespace checks. The in-app browser was unavailable and local Chromium/Edge both failed to initialize their GPU process, so the requested 1440×900 rendered screenshot could not be captured in this environment.
+
+## Next recommended task
+
+Implement the projects section, retaining the Hero’s `#projects` target and the existing localized content model.
+
 ## Task 3 update
 
 - Added an adaptive Three.js decorative background with the exact desktop budget (15,000 particles, 530 energy lines, bloom) and mobile budget (3,500 particles, 120 lines, no bloom).
