@@ -12,6 +12,7 @@ Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the 
 - Replaced the placeholder hero in `App` and added the responsive high-contrast styling.
 - Verified focused/full tests, typecheck, production build, and whitespace checks. The in-app browser was unavailable and local Chromium/Edge both failed to initialize their GPU process, so the requested 1440×900 rendered screenshot could not be captured in this environment.
 - Fix round 1: The Hero projects CTA now comes from the localized hero content, portrait hover is hit-testable while content remains above it, and image/fallback alternative text consistently uses the localized name and role. Focused Hero tests cover both locales, the fallback, and the reduced-motion branch.
+- Fix round 2: The full-width z-20 Hero content wrapper and marquee now pass pointer hits through to the z-10 portrait; only the bounded content card explicitly opts back in, preserving its actions while making the portrait hover reliable.
 
 ## Next recommended task
 

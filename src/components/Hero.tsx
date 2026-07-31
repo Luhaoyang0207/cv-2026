@@ -34,8 +34,8 @@ export function Hero({ content, resumeUrl, reducedMotion }: HeroProps) {
         )}
       </div>
 
-      <div className="relative z-20 mx-auto flex w-full max-w-7xl items-center px-6 py-20 sm:px-10 lg:px-14">
-        <div className="max-w-5xl">
+      <div className="hero-content-layer pointer-events-none relative z-20 mx-auto flex w-full max-w-7xl items-center px-6 py-20 sm:px-10 lg:px-14">
+        <div className="hero-content pointer-events-auto max-w-5xl">
           <p className="mb-6 font-mono text-xs uppercase tracking-[0.24em] text-acid sm:text-sm">{content.eyebrow}</p>
           <h1 id="hero-title" className="sr-only">{content.name}</h1>
           <h2 className="hero-headline" aria-label={content.role}>
@@ -79,7 +79,7 @@ export function Hero({ content, resumeUrl, reducedMotion }: HeroProps) {
         </div>
       </div>
 
-      <div className={reducedMotion ? 'hero-marquee' : 'hero-marquee hero-marquee-motion'} aria-hidden="true">
+      <div className={reducedMotion ? 'hero-marquee pointer-events-none' : 'hero-marquee hero-marquee-motion pointer-events-none'} aria-hidden="true">
         <div>HAOYANG LU // FULLSTACK DEVELOPER // OSLO // &nbsp; HAOYANG LU // FULLSTACK DEVELOPER // OSLO //</div>
       </div>
     </section>

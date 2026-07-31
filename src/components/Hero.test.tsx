@@ -33,4 +33,12 @@ describe('Hero', () => {
     expect(document.querySelector('.hero-marquee')).not.toHaveClass('hero-marquee-motion');
     expect(screen.getByRole('img')).not.toHaveClass('hero-portrait-motion');
   });
+
+  it('keeps the portrait area hit-testable while isolating interactive hero content', () => {
+    render(<Hero content={portfolioContent.en.hero} resumeUrl={resumeUrl} reducedMotion />);
+
+    expect(document.querySelector('.hero-content-layer')).toHaveClass('pointer-events-none');
+    expect(screen.getByRole('link', { name: 'Download CV' }).closest('.hero-content')).toHaveClass('pointer-events-auto');
+    expect(document.querySelector('.hero-marquee')).toHaveClass('pointer-events-none');
+  });
 });
