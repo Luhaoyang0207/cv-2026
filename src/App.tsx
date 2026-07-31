@@ -2,6 +2,9 @@ import resumeUrl from '../Haoyang Lu (CV).pdf?url';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ParticleBackground } from './components/ParticleBackground';
+import { ExperienceSection } from './components/ExperienceSection';
+import { ProfileDetails } from './components/ProfileDetails';
+import { ProjectSection } from './components/ProjectSection';
 import { portfolioContent } from './data/portfolio';
 import { useLanguage } from './hooks/useLanguage';
 import { useReducedMotionPreference } from './hooks/useReducedMotionPreference';
@@ -23,9 +26,14 @@ export default function App() {
       />
       <main id="top">
         <Hero content={content.hero} resumeUrl={resumeUrl} reducedMotion={reducedMotion} />
-        <section id="projects" aria-label={content.navigation.projects} />
-        <section id="experience" aria-label={content.navigation.experience} />
-        <section id="skills" aria-label={content.navigation.skills} />
+        <ProjectSection content={content.projects} reducedMotion={reducedMotion} />
+        <ExperienceSection content={content.experience} title={content.navigation.experience} reducedMotion={reducedMotion} />
+        <ProfileDetails
+          skills={content.skills}
+          education={content.education}
+          languages={content.languages}
+          reducedMotion={reducedMotion}
+        />
       </main>
     </>
   );
