@@ -39,4 +39,4 @@ The user-modified `Haoyang Lu (CV).pdf` was inspected but not changed by this ta
 
 ## Next recommended task
 
-After the user reviews and approves the written design spec, create the implementation plan and rebuild the site in small tested checkpoints.
+Execute `docs/superpowers/plans/2026-07-31-high-contrast-portfolio.md` task by task. Keep the user-modified PDF unstaged, run the focused test cycle in every task, and use either the subagent-driven or inline execution workflow selected by the user.
