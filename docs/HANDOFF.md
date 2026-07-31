@@ -12,6 +12,7 @@ Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the 
 - Composed the app shell with semantic hero, projects, experience, and skills boundaries; detailed section content remains intentionally out of scope for this task.
 - Imported the user-owned PDF URL in `src/App.tsx` and passed it to `Header`; the PDF itself was not modified or staged.
 - Added focused hook/app integration tests and verified typecheck, full test suite, and production build on 2026-07-31.
+- Fix round 1 localized the remaining header accessibility labels and synchronizes the localized description meta tag alongside the document language and title.
 
 ## Next recommended task
 

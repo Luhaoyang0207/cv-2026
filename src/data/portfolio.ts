@@ -7,6 +7,9 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       description: 'Fullstack-utvikler i Norge med erfaring innen C#, .NET, Python, TypeScript og integrasjoner.',
     },
     navigation: {
+      home: 'Haoyang hjem',
+      primaryNavigation: 'Hovednavigasjon',
+      switchLanguage: 'Bytt språk til engelsk',
       projects: 'Prosjekter',
       experience: 'Erfaring',
       skills: 'Ferdigheter',
@@ -130,6 +133,9 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       description: 'Fullstack Developer in Norway with experience in C#, .NET, Python, TypeScript, and integrations.',
     },
     navigation: {
+      home: 'Haoyang home',
+      primaryNavigation: 'Primary navigation',
+      switchLanguage: 'Switch language to Norwegian',
       projects: 'Projects',
       experience: 'Experience',
       skills: 'Skills',

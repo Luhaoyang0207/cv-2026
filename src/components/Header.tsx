@@ -9,24 +9,22 @@ export interface HeaderProps {
 }
 
 export function Header({ content, locale, onToggleLocale, resumeUrl, onOpenDrawer }: HeaderProps) {
-  const destinationLanguage = locale === 'no' ? 'English' : 'Norwegian';
-
   return (
     <header className="sticky top-0 z-30 border-b border-white/10 bg-space/90 px-6 py-4 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
-        <a className="flex items-center gap-2 font-display text-2xl tracking-wide" href="#top" aria-label="Haoyang home">
+        <a className="flex items-center gap-2 font-display text-2xl tracking-wide" href="#top" aria-label={content.navigation.home}>
           HAOYANG
           <span aria-hidden="true" className="inline-block size-3 animate-spin rounded-full bg-acid" />
         </a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-5 md:flex">
+        <nav aria-label={content.navigation.primaryNavigation} className="hidden items-center gap-5 md:flex">
           <a href="#projects">{content.navigation.projects}</a>
           <a href="#experience">{content.navigation.experience}</a>
           <a href="#skills">{content.navigation.skills}</a>
         </nav>
 
         <div className="flex items-center gap-3">
-          <button type="button" aria-label={`Switch language to ${destinationLanguage}`} onClick={onToggleLocale}>
+          <button type="button" aria-label={content.navigation.switchLanguage} onClick={onToggleLocale}>
             <span className={locale === 'no' ? 'text-acid' : undefined}>NO</span> /{' '}
             <span className={locale === 'en' ? 'text-acid' : undefined}>EN</span>
           </button>

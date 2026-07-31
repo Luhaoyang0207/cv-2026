@@ -9,16 +9,21 @@ afterEach(() => {
 });
 
 describe('App', () => {
-  it('switches the displayed role between Norwegian and English', async () => {
+  it('localizes header accessible labels in Norwegian and English', async () => {
     const user = userEvent.setup();
 
     render(<App />);
 
-    expect(screen.getByRole('heading', { name: 'Fullstack-utvikler' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Haoyang hjem' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Hovednavigasjon' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Bytt språk til engelsk' })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Switch language to English' }));
+    await user.click(screen.getByRole('button', { name: 'Bytt språk til engelsk' }));
 
     expect(screen.getByRole('heading', { name: 'Fullstack Developer' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Haoyang home' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Primary navigation' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Switch language to Norwegian' })).toBeInTheDocument();
   });
 
   it('provides the resume PDF as a link', () => {

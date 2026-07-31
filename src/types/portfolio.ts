@@ -15,7 +15,16 @@ export interface Project {
 
 export interface PortfolioContent {
   metadata: { title: string; description: string };
-  navigation: { projects: string; experience: string; skills: string; resume: string; contact: string };
+  navigation: {
+    home: string;
+    primaryNavigation: string;
+    switchLanguage: string;
+    projects: string;
+    experience: string;
+    skills: string;
+    resume: string;
+    contact: string;
+  };
   hero: { name: string; role: string; eyebrow: string; biography: string; location: string; resume: string };
   projects: { eyebrow: string; title: string; upcoming: string; items: Project[] };
   experience: Array<{ period: string; company: string; role: string; summary: string; bullets: string[] }>;
