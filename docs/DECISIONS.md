@@ -1,0 +1,14 @@
+# Decisions
+
+## 2026-07-31 - Rebuild the CV site as a high-contrast React portfolio
+
+- Use the supplied High-Contrast Creative Director Portfolio blueprint as the visual and technical foundation.
+- Personalize the fictional identity into Haoyang Lu's Fullstack Developer portfolio.
+- Use React, Vite, TypeScript, Tailwind CSS, Framer Motion, Lucide React, and Three.js.
+- Use the approved B layout: an immersive hero followed by recruiter-friendly vertical sections.
+- Treat `Haoyang Lu (CV).pdf` as the factual resume source and keep it as a downloadable artifact; do not edit the PDF in this task.
+- Use the portrait embedded in the PDF as the hero image.
+- Keep complete Norwegian and English content with a persistent language switch.
+- Ship exactly three clearly labelled, data-driven project placeholders until real project material is provided.
+- Make the static contact form open a prefilled email because the project has no server-side form service.
+- Provide reduced-motion and non-WebGL fallbacks so the visual system does not block access to resume content.
