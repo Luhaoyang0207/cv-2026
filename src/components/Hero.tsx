@@ -19,9 +19,9 @@ export function Hero({ content, resumeUrl, reducedMotion }: HeroProps) {
 
   return (
     <section className="hero-section relative isolate flex min-h-[calc(100svh-73px)] overflow-hidden" aria-labelledby="hero-title">
-      <div className="hero-portrait-layer pointer-events-none absolute inset-y-0 right-0 z-10 w-full md:w-[58%]">
+      <div className="hero-portrait-layer absolute inset-y-0 right-0 z-10 w-full md:w-[58%]">
         {portraitFailed ? (
-          <div className="hero-portrait-fallback absolute inset-0 flex items-center justify-center" aria-label={`${content.name} portrait unavailable`}>
+          <div className="hero-portrait-fallback absolute inset-0 flex items-center justify-center" role="img" aria-label={`${content.name}, ${content.role}`}>
             HL
           </div>
         ) : (
@@ -68,7 +68,7 @@ export function Hero({ content, resumeUrl, reducedMotion }: HeroProps) {
               {content.resume} <ArrowDown aria-hidden="true" size={18} />
             </a>
             <a className="hero-secondary-action" href="#projects">
-              Projects <ArrowUpRight aria-hidden="true" size={18} />
+              {content.projects} <ArrowUpRight aria-hidden="true" size={18} />
             </a>
           </div>
 

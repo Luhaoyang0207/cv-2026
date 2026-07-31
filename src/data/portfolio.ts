@@ -23,6 +23,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       biography: 'Engasjert utvikler med lidenskap for skalerbare løsninger. Spesialisert innen C#, Python, TypeScript og skyteknologi.',
       location: 'Oslo/Langesund, Norge',
       resume: 'Last ned CV',
+      projects: 'Prosjekter',
     },
     projects: {
       eyebrow: 'Utvalgte prosjekter',
@@ -149,6 +150,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       biography: 'Driven developer with a passion for scalable solutions. Specialized in C#, Python, TypeScript, and cloud technology.',
       location: 'Oslo/Langesund, Norway',
       resume: 'Download CV',
+      projects: 'Projects',
     },
     projects: {
       eyebrow: 'Selected projects',

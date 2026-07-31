@@ -11,6 +11,7 @@ Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the 
 - Added the layered Hero with a fading grayscale portrait, initials fallback on image errors, motion-safe character stagger, localized CV and projects actions, and a reduced-motion-safe transparent-stroke marquee.
 - Replaced the placeholder hero in `App` and added the responsive high-contrast styling.
 - Verified focused/full tests, typecheck, production build, and whitespace checks. The in-app browser was unavailable and local Chromium/Edge both failed to initialize their GPU process, so the requested 1440×900 rendered screenshot could not be captured in this environment.
+- Fix round 1: The Hero projects CTA now comes from the localized hero content, portrait hover is hit-testable while content remains above it, and image/fallback alternative text consistently uses the localized name and role. Focused Hero tests cover both locales, the fallback, and the reduced-motion branch.
 
 ## Next recommended task
 
