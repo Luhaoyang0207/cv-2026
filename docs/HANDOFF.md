@@ -15,6 +15,20 @@ Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the 
 - Final commands: `npm.cmd run test:run` (35/35 tests), `npm.cmd run typecheck` (no diagnostics), `npm.cmd run build` (success with the existing large-chunk informational warning), and `git diff --check`.
 - Browser QA: the Python Playwright package is unavailable and the in-app browser runtime reports no available browser backend. Direct headless Edge rendered production screenshots at 1440x900, 768x1024, and narrow mobile output sizes; the first mobile render exposed the header action layout and drove a second-row mobile control fix. Exact interactive mobile viewport/console automation could not be completed in this environment and remains the release-check limitation.
 
+### Task 7 files changed and deleted
+
+- `Jett.png` (deleted)
+- `Omen.png` (deleted)
+- `docs/HANDOFF.md` (modified)
+- `index.html` (modified)
+- `script.js` (deleted)
+- `src/App.test.tsx` (modified)
+- `src/App.tsx` (modified)
+- `src/components/Header.tsx` (modified)
+- `src/components/InfoDrawer.tsx` (modified)
+- `src/index.css` (modified)
+- `style.css` (deleted)
+
 ## Next recommended task
 
 Replace the three intentional project placeholders with real titles, descriptions, technologies, links, and media, then run an interactive browser QA pass in an environment with Playwright or an available browser backend.
