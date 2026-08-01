@@ -94,7 +94,12 @@ export function InfoDrawer({ open, onClose, content, resumeUrl, triggerRef }: In
 
   return (
     <div className="info-drawer-layer">
-      <div className="info-drawer-backdrop" aria-hidden="true" onClick={onClose} />
+      <button
+        type="button"
+        className="info-drawer-backdrop"
+        aria-label={`${content.navigation.closeMenu}: ${content.navigation.primaryNavigation}`}
+        onClick={onClose}
+      />
       <motion.aside
         ref={drawerRef}
         className="info-drawer"

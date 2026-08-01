@@ -4,6 +4,21 @@
 
 Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the supplied high-contrast portfolio blueprint, with Norwegian/English content and three replaceable project slots.
 
+## Task 7 final polish update
+
+- Added final integration coverage for one semantic `main`, one `h1`, the Projects/Experience/Skills anchors, exactly three project articles, localized portrait alternative text, built PDF links, locale-aware document/Open Graph metadata, and accessible names for all controls.
+- Completed responsive polish for the 320, 390, 768, 1024, and 1440 targets: mobile header actions remain exposed, the mobile hero reserves a separate portrait region, the desktop hero constrains copy away from the visible portrait, cards stack below desktop, long contact content wraps, and horizontal overflow is clipped at the document boundary.
+- Added the required acid-lime focus outline, anchor scroll margins, reduced-motion smooth-scroll/logo/marquee handling, and a semantic localized drawer-backdrop button while retaining the approved drawer/canvas/header z-index layers.
+- Added base Open Graph title, description, type, portrait image, and image alternative metadata. Vite transforms the portrait reference to a hashed build asset; runtime locale changes update the Open Graph title, description, image, and image alternative.
+- Verified the production build contains HTML, CSS, JavaScript, the 145,556-byte portrait, and the 277,865-byte latest PDF asset. The user-owned source PDF remained modified and unstaged throughout.
+- Confirmed there were no runtime references to `style.css`, `script.js`, `Jett.png`, or `Omen.png`, then deleted exactly those four legacy files.
+- Final commands: `npm.cmd run test:run` (35/35 tests), `npm.cmd run typecheck` (no diagnostics), `npm.cmd run build` (success with the existing large-chunk informational warning), and `git diff --check`.
+- Browser QA: the Python Playwright package is unavailable and the in-app browser runtime reports no available browser backend. Direct headless Edge rendered production screenshots at 1440x900, 768x1024, and narrow mobile output sizes; the first mobile render exposed the header action layout and drove a second-row mobile control fix. Exact interactive mobile viewport/console automation could not be completed in this environment and remains the release-check limitation.
+
+## Next recommended task
+
+Replace the three intentional project placeholders with real titles, descriptions, technologies, links, and media, then run an interactive browser QA pass in an environment with Playwright or an available browser backend.
+
 ## Task 6 update
 
 - Added a validated `mailto:` contact helper with stable field-level validation errors, covered by focused unit tests.

@@ -1,4 +1,5 @@
 import resumeUrl from '../Haoyang Lu (CV).pdf?url';
+import portraitUrl from './assets/haoyang-lu-portrait.png';
 import { Header } from './components/Header';
 import { FooterMarquee } from './components/FooterMarquee';
 import { Hero } from './components/Hero';
@@ -10,7 +11,19 @@ import { ProjectSection } from './components/ProjectSection';
 import { portfolioContent } from './data/portfolio';
 import { useLanguage } from './hooks/useLanguage';
 import { useReducedMotionPreference } from './hooks/useReducedMotionPreference';
-import { type RefObject, useRef, useState } from 'react';
+import { type RefObject, useEffect, useRef, useState } from 'react';
+
+function setOpenGraphMeta(property: string, value: string) {
+  let meta = document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`);
+
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.setAttribute('property', property);
+    document.head.append(meta);
+  }
+
+  meta.content = value;
+}
 
 export default function App() {
   const { locale, toggleLocale } = useLanguage();
@@ -20,6 +33,14 @@ export default function App() {
   const headerContactTriggerRef = useRef<HTMLButtonElement>(null);
   const contactCtaTriggerRef = useRef<HTMLButtonElement>(null);
   const [drawerTriggerRef, setDrawerTriggerRef] = useState<RefObject<HTMLButtonElement | null>>(headerContactTriggerRef);
+
+  useEffect(() => {
+    setOpenGraphMeta('og:title', content.metadata.title);
+    setOpenGraphMeta('og:description', content.metadata.description);
+    setOpenGraphMeta('og:type', 'website');
+    setOpenGraphMeta('og:image', portraitUrl);
+    setOpenGraphMeta('og:image:alt', `${content.hero.name}, ${content.hero.role}`);
+  }, [content]);
 
   const openDrawer = (triggerRef: RefObject<HTMLButtonElement | null>) => {
     setDrawerTriggerRef(triggerRef);
