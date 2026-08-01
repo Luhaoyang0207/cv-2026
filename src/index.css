@@ -297,7 +297,7 @@ a.project-card-title:hover { color: #CCFF00; }
 
 .footer-marquee { position: relative; z-index: 1; overflow: hidden; border-top: 1px solid rgb(255 255 255 / 15%); padding: .65rem 0; color: transparent; font-family: var(--font-display); font-size: clamp(2.5rem, 8vw, 7rem); line-height: .8; white-space: nowrap; -webkit-text-stroke: 1px rgb(255 255 255 / 55%); text-stroke: 1px rgb(255 255 255 / 55%); }
 .footer-marquee > div { display: inline-block; padding-left: 100%; }
-.footer-marquee-motion > div { animation: footer-marquee 24s linear infinite; }
+.footer-marquee-motion { animation: footer-marquee 24s linear infinite; }
 @keyframes footer-marquee { to { transform: translateX(-50%); } }
 
 .info-drawer-layer { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: flex-end; }
@@ -333,5 +333,5 @@ a.project-card-title:hover { color: #CCFF00; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .footer-marquee-motion > div { animation: none; }
+  .footer-marquee-motion { animation: none; }
 }

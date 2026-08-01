@@ -10,14 +10,21 @@ import { ProjectSection } from './components/ProjectSection';
 import { portfolioContent } from './data/portfolio';
 import { useLanguage } from './hooks/useLanguage';
 import { useReducedMotionPreference } from './hooks/useReducedMotionPreference';
-import { useRef, useState } from 'react';
+import { type RefObject, useRef, useState } from 'react';
 
 export default function App() {
   const { locale, toggleLocale } = useLanguage();
   const reducedMotion = useReducedMotionPreference();
   const content = portfolioContent[locale];
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const contactTriggerRef = useRef<HTMLButtonElement>(null);
+  const headerContactTriggerRef = useRef<HTMLButtonElement>(null);
+  const contactCtaTriggerRef = useRef<HTMLButtonElement>(null);
+  const [drawerTriggerRef, setDrawerTriggerRef] = useState<RefObject<HTMLButtonElement | null>>(headerContactTriggerRef);
+
+  const openDrawer = (triggerRef: RefObject<HTMLButtonElement | null>) => {
+    setDrawerTriggerRef(triggerRef);
+    setDrawerOpen(true);
+  };
 
   return (
     <>
@@ -27,8 +34,8 @@ export default function App() {
         locale={locale}
         onToggleLocale={toggleLocale}
         resumeUrl={resumeUrl}
-        onOpenDrawer={() => setDrawerOpen(true)}
-        contactTriggerRef={contactTriggerRef}
+        onOpenDrawer={() => openDrawer(headerContactTriggerRef)}
+        contactTriggerRef={headerContactTriggerRef}
       />
       <main id="top">
         <Hero content={content.hero} resumeUrl={resumeUrl} reducedMotion={reducedMotion} />
@@ -50,7 +57,7 @@ export default function App() {
             <a href={`mailto:${content.contact.email}`}>{content.contact.email}</a>
             <a href={`tel:${content.contact.phone.replace(/\s/g, '')}`}>{content.contact.phone}</a>
             <span>{content.contact.location}</span>
-            <button type="button" onClick={() => setDrawerOpen(true)}>{content.navigation.contact}</button>
+            <button ref={contactCtaTriggerRef} type="button" onClick={() => openDrawer(contactCtaTriggerRef)}>{content.navigation.contact}</button>
           </div>
         </section>
       </main>
@@ -60,7 +67,7 @@ export default function App() {
         onClose={() => setDrawerOpen(false)}
         content={content}
         resumeUrl={resumeUrl}
-        triggerRef={contactTriggerRef}
+        triggerRef={drawerTriggerRef}
       />
     </>
   );

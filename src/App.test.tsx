@@ -31,4 +31,19 @@ describe('App', () => {
 
     expect(screen.getByRole('link', { name: 'CV' })).toHaveAttribute('href', expect.stringContaining('.pdf'));
   });
+
+  it('restores focus to the acid contact CTA that opened the drawer', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const contactButton = screen.getAllByRole('button', { name: 'Ta kontakt' }).at(-1);
+
+    if (!contactButton) throw new Error('Contact CTA was not rendered');
+
+    await user.click(contactButton);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+    await user.keyboard('{Escape}');
+
+    expect(contactButton).toHaveFocus();
+  });
 });

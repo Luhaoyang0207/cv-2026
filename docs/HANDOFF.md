@@ -11,6 +11,7 @@ Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the 
 - Connected the header contact control to the drawer and added an acid-lime visible contact band using the CV's verified email, phone, and location.
 - Added an animated footer marquee that becomes static for reduced-motion users.
 - Verified focused and full test suites, typecheck, production build, and whitespace checks. The build retains Vite's existing large-chunk informational warning. The user-modified CV PDF was not changed or staged.
+- Fix round 1: the footer animation is now attached to its rendered marquee element, including the reduced-motion CSS override; the drawer records whether the header control or acid contact CTA opened it and restores focus to that exact control.
 
 ## Next recommended task
 
