@@ -4,6 +4,18 @@
 
 Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the supplied high-contrast portfolio blueprint, with Norwegian/English content and three replaceable project slots.
 
+## Task 6 update
+
+- Added a validated `mailto:` contact helper with stable field-level validation errors, covered by focused unit tests.
+- Added the localized Framer Motion information drawer: spring entrance, backdrop/menu close controls, Escape, Tab/Shift+Tab focus trapping, trigger-focus restoration, and scoped body-scroll locking.
+- Connected the header contact control to the drawer and added an acid-lime visible contact band using the CV's verified email, phone, and location.
+- Added an animated footer marquee that becomes static for reduced-motion users.
+- Verified focused and full test suites, typecheck, production build, and whitespace checks. The build retains Vite's existing large-chunk informational warning. The user-modified CV PDF was not changed or staged.
+
+## Next recommended task
+
+Perform a visual QA pass at desktop and mobile widths, especially the drawer's panel sizing and the contact/footer transitions, before release.
+
 ## Task 4 update
 
 - Extracted and visually checked the 308×461 RGB portrait from the user-owned CV into `src/assets/haoyang-lu-portrait.png`; the PDF was not changed.

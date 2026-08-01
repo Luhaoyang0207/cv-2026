@@ -15,6 +15,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       skills: 'Ferdigheter',
       resume: 'CV',
       contact: 'Ta kontakt',
+      closeMenu: 'Lukk meny',
     },
     hero: {
       name: 'Haoyang Lu',
@@ -142,6 +143,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       skills: 'Skills',
       resume: 'Resume',
       contact: "Let's work",
+      closeMenu: 'Close menu',
     },
     hero: {
       name: 'Haoyang Lu',

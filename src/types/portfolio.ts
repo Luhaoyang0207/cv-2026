@@ -24,6 +24,7 @@ export interface PortfolioContent {
     skills: string;
     resume: string;
     contact: string;
+    closeMenu: string;
   };
   hero: { name: string; role: string; eyebrow: string; biography: string; location: string; resume: string; projects: string };
   projects: { eyebrow: string; title: string; upcoming: string; items: Project[] };

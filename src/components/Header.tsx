@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 import type { Locale, PortfolioContent } from '../types/portfolio';
 
 export interface HeaderProps {
@@ -6,9 +7,10 @@ export interface HeaderProps {
   onToggleLocale: () => void;
   resumeUrl: string;
   onOpenDrawer: () => void;
+  contactTriggerRef?: RefObject<HTMLButtonElement | null>;
 }
 
-export function Header({ content, locale, onToggleLocale, resumeUrl, onOpenDrawer }: HeaderProps) {
+export function Header({ content, locale, onToggleLocale, resumeUrl, onOpenDrawer, contactTriggerRef }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-white/10 bg-space/90 px-6 py-4 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
@@ -29,7 +31,7 @@ export function Header({ content, locale, onToggleLocale, resumeUrl, onOpenDrawe
             <span className={locale === 'en' ? 'text-acid' : undefined}>EN</span>
           </button>
           <a href={resumeUrl}>{content.navigation.resume}</a>
-          <button type="button" onClick={onOpenDrawer}>{content.navigation.contact}</button>
+          <button ref={contactTriggerRef} type="button" onClick={onOpenDrawer}>{content.navigation.contact}</button>
         </div>
       </div>
     </header>
