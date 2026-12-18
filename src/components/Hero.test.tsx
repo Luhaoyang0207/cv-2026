@@ -19,6 +19,8 @@ describe('Hero', () => {
 
   it('keeps the diagram static for reduced motion', () => {
     render(<Hero locale="en" content={portfolioContent.en.hero} resumeUrl={resumeUrl} reducedMotion />);
+    expect(screen.getAllByRole('img').map(icon => icon.getAttribute('aria-label')))
+      .toEqual(['Claude', 'Gemini', 'ChatGPT']);
     expect(screen.getByText('03 / APP')).toBeInTheDocument();
     expect(document.querySelector('.animated-diagram')).toBeNull();
     expect(screen.getByText(portfolioContent.en.hero.biography)).toBeVisible();

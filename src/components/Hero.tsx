@@ -10,6 +10,13 @@ interface HeroProps {
 function AiMarks() {
   return (
     <span className="ai-marks">
+      <svg role="img" aria-label="Claude" viewBox="-12 -12 24 24" fill="currentColor">
+        <title>Claude</title>
+        {[-5, 26, 58, 83, 116, 143, 173, 201, 232, 264, 295, 327].map((angle, i) => (
+          <path key={angle} transform={`rotate(${angle})`}
+            d={i % 3 === 0 ? 'M-1.5 1L-1 -11.6L1.1 -11.8L1.7 1Z' : 'M-1.8 1L-1.2 -10.7L1 -11L1.5 1Z'} />
+        ))}
+      </svg>
       <svg role="img" aria-label="Gemini" viewBox="0 0 24 24" fill="currentColor">
         <title>Gemini</title>
         <path d="M12 0C12 6.63 17.37 12 24 12C17.37 12 12 17.37 12 24C12 17.37 6.63 12 0 12C6.63 12 12 6.63 12 0Z" />
