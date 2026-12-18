@@ -21,7 +21,7 @@ Run `npm ci`, `npm run dev`, `npm run test:run`, `npm run build`. Local Chrome p
 
 ## Next step
 
-Add a second project when source material is available. No deployment performed. Before publishing verify the intended PDF is included because the local CV remains unstaged.
+Add a second project when source material is available. No deployment performed. The latest user-supplied OneDrive CV (SHA-256 prefix 325BAD3A) replaces the earlier local copy. Updated src/data/portfolio.ts and portfolio.test.ts in both languages. Keep single month/year labels as supplied. The prior uncommitted CV is backed up locally in tmp/pdfs/CV-B710DD07.pdf.
 
 ## Historical notes
 
