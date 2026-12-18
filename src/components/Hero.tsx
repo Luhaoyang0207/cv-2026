@@ -19,7 +19,7 @@ function Diagram({ no }: { no: boolean }) {
               ))}</g></g>
       <g className="layer" transform="translate(0 38)"><use href="#plate" fill="#254853"/><path d="M145 139 292 71 455 145M186 157 330 91M230 177 375 110M275 198 418 132"/></g>
       <g fill="#ffad70" stroke="none"><circle cx="300" cy="240" r="6"/><circle cx="80" cy="259" r="6"/><circle cx="520" cy="259" r="6"/></g>
-      <g fontFamily="Consolas" fontSize="15" fill="#faf2da" stroke="none"><text x="403" y="63">03 / {no ? 'MOBILAPP' : 'APP'}</text><text x="6" y="244">02 / {no ? 'SKY' : 'CLOUD'}</text><text x="399" y="474">01 / {no ? 'ENHET' : 'DEVICE'}</text></g>
+      <g fontFamily="Consolas" fontSize="15" fill="#faf2da" stroke="none"><text x="417" y="53">03 / {no ? 'MOBILAPP' : 'APP'}</text><text x="6" y="219">02 / {no ? 'SKY' : 'CLOUD'}</text><text x="399" y="474">01 / {no ? 'ENHET' : 'DEVICE'}</text></g>
     </svg>
   );
 }

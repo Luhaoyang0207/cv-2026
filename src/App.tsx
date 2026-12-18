@@ -57,7 +57,7 @@ export default function App() {
       />
       <main id="top">
         <Hero locale={locale} content={content.hero} resumeUrl={resumeUrl} reducedMotion={reducedMotion} />
-        <ProjectSection content={content.projects} reducedMotion={reducedMotion} />
+        <ProjectSection content={content.projects} locale={locale} />
         <ExperienceSection content={content.experience} title={content.navigation.experience} reducedMotion={reducedMotion} />
         <ProfileDetails
           skills={content.skills}

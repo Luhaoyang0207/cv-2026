@@ -26,40 +26,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       resume: 'Last ned CV',
       projects: 'Prosjekter',
     },
-    projects: {
-      eyebrow: 'Utvalgte prosjekter',
-      title: 'Arbeid under utvikling',
-      upcoming: 'KOMMER SNART',
-      items: [
-        {
-          id: 'project-01',
-          number: '01',
-          title: 'Prosjekt under utvikling',
-          description: 'Et nytt prosjekt blir lagt til her når materiale er klart for publisering.',
-          category: '',
-          technologies: [],
-          status: 'upcoming',
-        },
-        {
-          id: 'project-02',
-          number: '02',
-          title: 'Prosjekt under utvikling',
-          description: 'Et nytt prosjekt blir lagt til her når materiale er klart for publisering.',
-          category: '',
-          technologies: [],
-          status: 'upcoming',
-        },
-        {
-          id: 'project-03',
-          number: '03',
-          title: 'Prosjekt under utvikling',
-          description: 'Et nytt prosjekt blir lagt til her når materiale er klart for publisering.',
-          category: '',
-          technologies: [],
-          status: 'upcoming',
-        },
-      ],
-    },
+    projects: { title: 'Prosjekter', log: 'Prosjektlogg', link: 'Åpne prosjekt' },
     experience: [
       {
         period: 'Mars 2025 - oktober 2025',
@@ -154,40 +121,7 @@ export const portfolioContent: Record<Locale, PortfolioContent> = {
       resume: 'Download CV',
       projects: 'Projects',
     },
-    projects: {
-      eyebrow: 'Selected projects',
-      title: 'Work in progress',
-      upcoming: 'COMING SOON',
-      items: [
-        {
-          id: 'project-01',
-          number: '01',
-          title: 'Project in progress',
-          description: 'A new project will be added here when its materials are ready for publication.',
-          category: '',
-          technologies: [],
-          status: 'upcoming',
-        },
-        {
-          id: 'project-02',
-          number: '02',
-          title: 'Project in progress',
-          description: 'A new project will be added here when its materials are ready for publication.',
-          category: '',
-          technologies: [],
-          status: 'upcoming',
-        },
-        {
-          id: 'project-03',
-          number: '03',
-          title: 'Project in progress',
-          description: 'A new project will be added here when its materials are ready for publication.',
-          category: '',
-          technologies: [],
-          status: 'upcoming',
-        },
-      ],
-    },
+    projects: { title: 'Projects', log: 'Project log', link: 'View project' },
     experience: [
       {
         period: 'March 2025 - October 2025',

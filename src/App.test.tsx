@@ -1,6 +1,7 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
+import { projects as projectData } from './data/projects';
 import App from './App';
 
 afterEach(() => {
@@ -24,7 +25,7 @@ describe('App', () => {
     expect(projects).toBeInstanceOf(HTMLElement);
     expect(experience).toBeInstanceOf(HTMLElement);
     expect(skills).toBeInstanceOf(HTMLElement);
-    expect(within(projects as HTMLElement).getAllByRole('article')).toHaveLength(3);
+    expect(within(projects as HTMLElement).getAllByRole('article')).toHaveLength(projectData.length);
     expect(screen.getByRole('img', { name: 'Haoyang Lu, Fullstack-utvikler' })).toBeInTheDocument();
 
     const resumeLinks = screen.getAllByRole('link', { name: /^(CV|Last ned CV)$/ });

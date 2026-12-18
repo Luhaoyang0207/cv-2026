@@ -1,14 +1,12 @@
 export type Locale = 'no' | 'en';
-export type ProjectStatus = 'upcoming' | 'published';
+type Translation = Record<Locale, string>;
 
 export interface Project {
   id: string;
-  number: string;
-  title: string;
-  description: string;
-  category: string;
+  title: Translation;
+  description: Translation;
   technologies: string[];
-  status: ProjectStatus;
+  updates: Array<{ date: string; text: Translation }>;
   href?: string;
   media?: string;
 }
@@ -27,7 +25,7 @@ export interface PortfolioContent {
     closeMenu: string;
   };
   hero: { name: string; role: string; eyebrow: string; biography: string; location: string; resume: string; projects: string };
-  projects: { eyebrow: string; title: string; upcoming: string; items: Project[] };
+  projects: { title: string; log: string; link: string };
   experience: Array<{ period: string; company: string; role: string; summary: string; bullets: string[] }>;
   skills: { title: string; groups: Array<{ title: string; items: string[] }> };
   education: { title: string; period: string; degree: string; school: string };

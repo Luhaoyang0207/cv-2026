@@ -2,21 +2,26 @@
 
 ## Current goal
 
-Keep concept C as the sole direction for the redesign.
+Concept C is implemented on main. Continue adding real bilingual project notes.
 
 ## Changes and decisions
 
-Added static Norwegian desktop concepts in `docs/concepts/index.html` with `portrait.png` and checked Chrome previews `a.png`, `b.png`, `c.png` at 1280 × 800. A emphasizes portraiture, B technical experience, C a conceptual device-to-cloud illustration. The preview defaults to C. A and B remain archived. See docs/DECISIONS.md. Website code and CV untouched.
+- Merged the committed React baseline. Left the separate worktree and modified CV untouched.
+- Updated index.html, src/App.tsx, Header, Hero, index.css and portfolio data. The SVG replaces the particle hero. Portrait moved to contact.
+- Updated ProjectSection, types and tests. src/data/projects.ts holds the portfolio case study. Native details keep the open state across locale changes.
+- Repaired package-lock.json and scoped Vitest to src in vite.config.ts to avoid duplicate worktree suites.
 
-## Blockers and next step
+## Updating projects
 
-Added generated comparison images `docs/concepts/d.png` (industrial controls) and `docs/concepts/e.png` (brutalist circuit board). C remains the default pending feedback. No blockers. Controls are illustrative. Check local edits in the existing React worktree before implementation. The plan below is historical and has already been implemented there.
+Copy an object in `src/data/projects.ts` with a unique id. Supply title and description in no/en, technologies, optional href and media URL, and updates (empty array allowed). Append entries with date YYYY-MM-DD and text in no/en. Entries sort newest first. Rebuild and redeploy to publish.
 
-## Previous handoff
+Run `npm ci`, `npm run dev`, `npm run test:run`, `npm run build`. Local Chrome preview checked at 320, 390 and 1280 pixels.
 
-## Current goal
+## Next step
 
-Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the supplied high-contrast portfolio blueprint, with Norwegian/English content and three replaceable project slots.
+Add a second project when source material is available. No deployment performed. Before publishing verify the intended PDF is included because the local CV remains unstaged.
+
+## Historical notes
 
 ## Task 7 final polish update
 

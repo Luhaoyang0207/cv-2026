@@ -16,3 +16,7 @@
 ## 2026-12-18 - Keep concept C
 
 The user found A and B too generic. Continue with C's deep blue, warm orange and device-to-cloud illustration for the homepage. This replaces the earlier visual direction. The live site remains unchanged during exploration.
+
+## 2026-12-18 - Maintain project histories as versioned data
+
+Concept C uses an inline responsive SVG with reduced-motion handling. Replace the three placeholder slots with an unrestricted list of real projects. Share project metadata and update dates between translations in src/data/projects.ts. Start with this portfolio. Publishing changes requires a build and deployment. No CMS or database is required.
