@@ -25,7 +25,7 @@ Run `npm ci`, `npm run dev`, `npm run test:run`, `npm run build`. Local Chrome p
 
 ## Next step
 
-Append verified updates to Spark Bot and AVD Rental when available. No deployment performed. The latest user-supplied OneDrive CV (SHA-256 prefix 325BAD3A) replaces the earlier local copy. Updated src/data/portfolio.ts and portfolio.test.ts in both languages. Keep single month/year labels as supplied. The prior uncommitted CV is backed up locally in tmp/pdfs/CV-B710DD07.pdf.
+Append verified updates to Spark Bot and AVD Rental when available. GitHub Pages now serves gh-pages at https://luhaoyang0207.github.io/cv-2026/ (release 2f10b65 from local 81bb7ba). Remote main was not updated. For future releases build with npm run build -- --base=/cv-2026/ and publish only the output plus .nojekyll on the existing gh-pages history. Verify the new JS filename on the live site. The latest user-supplied OneDrive CV (SHA-256 prefix 325BAD3A) replaces the earlier local copy. Updated src/data/portfolio.ts and portfolio.test.ts in both languages. Keep single month/year labels as supplied. The prior uncommitted CV is backed up locally in tmp/pdfs/CV-B710DD07.pdf.
 
 ## Historical notes
 

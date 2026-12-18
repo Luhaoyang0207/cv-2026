@@ -20,3 +20,7 @@ The user found A and B too generic. Continue with C's deep blue, warm orange and
 ## 2026-12-18 - Maintain project histories as versioned data
 
 Concept C uses an inline responsive SVG with reduced-motion handling. Replace the three placeholder slots with an unrestricted list of real projects. Share project metadata and update dates between translations in src/data/projects.ts. Start with this portfolio. Publishing changes requires a build and deployment. No CMS or database is required.
+
+## 2026-12-18 - GitHub Pages production source
+
+Serve compiled Vite assets from the root of gh-pages, replacing the legacy main-root static site. Use /cv-2026/ as the production base. Keep the default local build at / for preview. Pushing main alone does not release the site.
