@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { Locale, PortfolioContent } from '../types/portfolio';
 
 interface HeroProps {
@@ -33,24 +34,79 @@ function AiMarks() {
   );
 }
 
+const routes = [
+  'M80 379V259L160 222L240 259H300',
+  'M190 429V309L235 289H270L300 259',
+  'M300 259H360L440 296L520 259V139',
+  'M300 259L340 229H370L410 209V189',
+];
+
 function Diagram() {
   return (
     <svg aria-hidden="true" viewBox="0 0 600 520" fill="none" stroke="#b8d3c8" strokeWidth="1.4">
-      <defs><path id="plate" d="M300 0 520 101 300 202 80 101Z"/>
-      <pattern id="lines" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" opacity=".5" stroke="#8db9ad"/></pattern></defs>
-      <path d="M80 140V378M520 140V378M300 40V480" strokeDasharray="4 6"/>
-      <g className="layer" transform="translate(0 278)"><use href="#plate" fill="url(#lines)"/><path d="M80 101v12l220 101 220-101v-12M300 202v12"/></g>
-      <g className="layer" transform="translate(0 158)" stroke="#ffad70"><use href="#plate" fill="#443e37"/><g>{Array.from({ length: 22 }, (_, i) => (
-                <ellipse key={i} cx="300" cy="101" rx={i * 6 + 4} ry={i * 2.7 + 2} />
-              ))}</g></g>
-      <g className="layer" transform="translate(0 38)"><use href="#plate" fill="#254853"/><path d="M145 139 292 71 455 145M186 157 330 91M230 177 375 110M275 198 418 132"/></g>
-      <g fill="#ffad70" stroke="none"><circle cx="300" cy="240" r="6"/><circle cx="80" cy="259" r="6"/><circle cx="520" cy="259" r="6"/></g>
-      <g fontFamily="Consolas" fontSize="15" fill="#faf2da" stroke="none"><text x="417" y="53">03 / WEB + APP</text><text x="6" y="219">02 / API</text><text x="399" y="474">01 / DATA</text></g>
+      <defs>
+        <path id="plate" d="M300 0 520 101 300 202 80 101Z" />
+        <clipPath id="data-plane"><use href="#plate" /></clipPath>
+      </defs>
+      <path d="M80 139V379M520 139V379M300 240V480" strokeDasharray="4 6" opacity=".55" />
+
+      <g transform="translate(0 278)">
+        <use href="#plate" fill="#173740" />
+        <path d="M80 101v12l220 101 220-101v-12M300 202v12" />
+        <g clipPath="url(#data-plane)" stroke="none" fontFamily="Consolas,monospace" fontSize="17">
+          {Array.from({ length: 11 }, (_, row) => (
+            <g key={row} transform={`translate(${80 + row * 20} ${98 - row * 9.18}) skewY(24.66)`}>
+              <text className="digits" x="-100" textLength="440" lengthAdjust="spacingAndGlyphs"
+                fill={row % 4 === 1 ? '#ffad70' : '#a6d4c9'}
+                style={{ animationDelay: `-${row * .41}s` }}>
+                {'01010101'.repeat(5)}
+              </text>
+            </g>
+          ))}
+        </g>
+      </g>
+
+      <use href="#plate" y="158" fill="#383b36" stroke="#ffad70" />
+      <g stroke="#ffad70" strokeLinejoin="round">
+        {routes.map((d, index) => (
+          <g key={d}>
+            <path d={d} strokeWidth="2" opacity=".7" />
+            <path className="packet" d={d} pathLength="100" strokeWidth="4" strokeLinecap="round"
+              stroke="#ffe0a9" strokeDasharray="5 100" style={{ animationDelay: index < 2 ? '0s' : '-2s' }} />
+          </g>
+        ))}
+        <path d="M190 209L240 232H270L300 259L330 286H360L410 309" opacity=".7" />
+        {[[80,379],[80,259],[160,222],[190,429],[190,309],[190,209],[410,309],[440,296],[520,259]].map(([x,y]) => (
+          <circle key={x + '-' + y} cx={x} cy={y} r="5" fill="#ffad70" />
+        ))}
+        <circle className="signal" cx="300" cy="259" r="16" />
+        <circle cx="300" cy="259" r="8" fill="#ffad70" />
+      </g>
+
+      <use href="#plate" y="38" fill="#234650" />
+      {/* Project a square interface onto the same plane as the plate. */}
+      <g transform="matrix(1 .459 -1 .459 300 38)" strokeWidth="2">
+        <rect x="22" y="36" width="135" height="144" rx="6" fill="#16333d" />
+        <path d="M22 59H157M53 59V180M32 76H44M32 88H44M32 100H44" />
+        <path d="M32 48h1m7 0h1m7 0h1" stroke="#ffad70" strokeWidth="4" strokeLinecap="round" />
+        <rect x="65" y="74" width="80" height="57" rx="3" fill="#315962" stroke="none" />
+        <path className="chart" pathLength="100" d="M71 119L90 98L103 109L131 86H139" stroke="#ffad70" strokeWidth="4" />
+        <path d="M66 147H139M66 158H110" />
+        <rect x="166" y="74" width="42" height="104" rx="7" fill="#16333d" />
+        <path d="M181 82H193M174 139H199M174 148H192M182 170H192" />
+        <circle className="sync" cx="187" cy="111" r="12" strokeWidth="5" stroke="#ffad70" strokeDasharray="56 20" />
+      </g>
+      <g className="diagram-labels" fontFamily="Consolas" fontSize="15" fill="#faf2da" stroke="none">
+        <text x="417" y="53">03 / WEB + APP</text>
+        <text x="6" y="219">02 / API</text>
+        <text x="399" y="474">01 / DATA</text>
+      </g>
     </svg>
   );
 }
 
 export function Hero({ content, resumeUrl, reducedMotion, locale }: HeroProps) {
+  const [paused, setPaused] = useState(false);
   const no = locale === 'no';
   return (
     <section className="engineering" aria-labelledby="hero-title">
@@ -67,9 +123,17 @@ export function Hero({ content, resumeUrl, reducedMotion, locale }: HeroProps) {
             <a href={resumeUrl}>{content.resume} <span aria-hidden="true">↘</span></a>
           </div>
         </div>
-        <div className={reducedMotion ? undefined : 'animated-diagram'}>
-          <Diagram />
-        </div>
+        {reducedMotion ? <div><Diagram /></div> : (
+          <button
+            type="button"
+            className="animated-diagram"
+            aria-label={no ? 'Sett animasjonen på pause' : 'Pause animation'}
+            aria-pressed={paused}
+            onClick={() => setPaused(!paused)}
+          >
+            <Diagram />
+          </button>
+        )}
       </div>
       <div className="legend">
         <span>Oslo — Langesund</span>

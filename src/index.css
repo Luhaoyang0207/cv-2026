@@ -46,16 +46,36 @@ section { scroll-margin-top: 6rem }
 .ai-marks { display:flex; align-items:center; gap:1rem }
 .ai-marks svg { width:1.65rem; height:1.65rem }
 .intro svg { width:100% }
+.animated-diagram { width:100%; min-width:0 }
+.animated-diagram[aria-pressed="true"] * { animation-play-state:paused }
+@keyframes binary-stream { to { transform:translateX(88px) } }
+@keyframes send-packet {
+  0% { stroke-dashoffset:5 }
+  50%,100% { stroke-dashoffset:-100 }
+}
+@keyframes relay {
+  0%,40% { transform:scale(.55); opacity:.3 }
+  55%,100% { transform:scale(1.7); opacity:0 }
+}
+@keyframes draw-chart {
+  0% { stroke-dashoffset:100 }
+  38%,80% { stroke-dashoffset:0 }
+  100% { stroke-dashoffset:-100 }
+}
+@keyframes sync-ring { to { stroke-dashoffset:-76 } }
 @media (prefers-reduced-motion:no-preference) {
-  .animated-diagram .layer { transition:translate .55s ease }
-  .animated-diagram:hover .layer:first-of-type { translate:0 20px }
-  .animated-diagram:hover .layer:last-of-type { translate:0 -20px }
+  .animated-diagram .digits { animation:binary-stream 5s linear infinite }
+  .animated-diagram g:nth-child(even) > .digits { animation-direction:reverse }
+  .animated-diagram .packet { animation:send-packet 4s linear infinite }
+  .animated-diagram .signal { transform-origin:300px 259px; animation:relay 4s ease-out infinite }
+  .animated-diagram .chart { stroke-dasharray:100; animation:draw-chart 4s ease-in-out infinite }
+  .animated-diagram .sync { animation:sync-ring 4s ease-in-out infinite }
 }
 .contact-portrait { width:6rem; height:7rem; object-fit:cover; object-position:top; margin-bottom:1.6rem }
 @media(max-width: 767px) {
   .intro { grid-template-columns:1fr; gap:1.6rem; padding: 2.5rem 0 1rem }
   .headline { font-size:clamp(3.3rem,14vw,5rem); margin:1rem 0 }
-  .intro svg text { font-size:20px }
+  .intro .diagram-labels text { font-size:20px }
   .intro svg { max-width:26rem; margin:auto }
   .intro h1, .legend { font-size:.72rem }
   .legend { flex-wrap:wrap; gap:.5rem; padding:1rem 0 }
