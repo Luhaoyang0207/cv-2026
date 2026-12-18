@@ -6,6 +6,8 @@ Concept C is implemented on main. Continue adding real bilingual project notes.
 
 ## Changes and decisions
 
+- Hero.tsx and index.css replace the legend star with inline Gemini and ChatGPT marks.
+
 - Merged the committed React baseline. Left the separate worktree and modified CV untouched.
 - Updated index.html, src/App.tsx, Header, Hero, index.css and portfolio data. The SVG replaces the particle hero. Portrait moved to contact.
 - Updated ProjectSection, types and tests. src/data/projects.ts holds the portfolio case study. Native details keep the open state across locale changes.

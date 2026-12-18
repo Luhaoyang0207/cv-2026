@@ -7,6 +7,25 @@ interface HeroProps {
   locale: Locale;
 }
 
+function AiMarks() {
+  return (
+    <span className="ai-marks">
+      <svg role="img" aria-label="Gemini" viewBox="0 0 24 24" fill="currentColor">
+        <title>Gemini</title>
+        <path d="M12 0C12 6.63 17.37 12 24 12C17.37 12 12 17.37 12 24C12 17.37 6.63 12 0 12C6.63 12 12 6.63 12 0Z" />
+      </svg>
+      <svg role="img" aria-label="ChatGPT" viewBox="-12 -12 24 24" fill="none"
+        stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round">
+        <title>ChatGPT</title>
+        {Array.from({ length: 6 }, (_, i) => (
+          <path key={i} transform={`rotate(${60 * i})`}
+            d="M-3.4 1.963V-5.45L2.1-8.625A5.5 5.5 0 0 1 9.80-1.46" />
+        ))}
+      </svg>
+    </span>
+  );
+}
+
 function Diagram({ no }: { no: boolean }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 600 520" fill="none" stroke="#b8d3c8" strokeWidth="1.4">
@@ -45,7 +64,11 @@ export function Hero({ content, resumeUrl, reducedMotion, locale }: HeroProps) {
           <Diagram no={no} />
         </div>
       </div>
-      <div className="legend"><span>Oslo — Langesund</span><b aria-hidden="true">✳</b>{content.eyebrow}</div>
+      <div className="legend">
+        <span>Oslo — Langesund</span>
+        <AiMarks />
+        <span>{content.eyebrow}</span>
+      </div>
     </section>
   );
 }

@@ -37,13 +37,14 @@ section { scroll-margin-top: 6rem }
 .intro { display:grid; grid-template-columns: 48% 52%; align-items:center; padding: 3vw 0; min-height: min(49vw,46rem) }
 .intro h1, .legend { font: .85rem var(--font-mono); letter-spacing:.06em; text-transform:uppercase }
 .headline { margin:1.6rem 0; font: clamp(3.6rem,6.6vw,6.2rem)/.96 Georgia,serif; letter-spacing:-.065em }
-.headline i, .legend b { color:var(--color-acid) }
+.headline i, .ai-marks { color:var(--color-acid) }
 .bio { max-width:31ch; font-size:clamp(1rem,1.5vw,1.25rem); line-height:1.5 }
 .actions, .legend { display:flex; align-items:center; gap:2rem }
 .actions { margin-top:2.2rem; font-size:1.1rem }
 .actions a:first-child { text-decoration:underline; text-underline-offset:.5rem }
 .legend { justify-content:space-between; min-height:5rem; border-block:1px solid #779092 }
-.legend b { font-size:1.6rem }
+.ai-marks { display:flex; align-items:center; gap:1rem }
+.ai-marks svg { width:1.65rem; height:1.65rem }
 .intro svg { width:100% }
 @media (prefers-reduced-motion:no-preference) {
   .animated-diagram .layer { transition:translate .55s ease }
