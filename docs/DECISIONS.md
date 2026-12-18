@@ -12,3 +12,7 @@
 - Ship exactly three clearly labelled, data-driven project placeholders until real project material is provided.
 - Make the static contact form open a prefilled email because the project has no server-side form service.
 - Provide reduced-motion and non-WebGL fallbacks so the visual system does not block access to resume content.
+
+## 2026-12-18 - Keep concept C
+
+The user found A and B too generic. Continue with C's deep blue, warm orange and device-to-cloud illustration for the homepage. This replaces the earlier visual direction. The live site remains unchanged during exploration.

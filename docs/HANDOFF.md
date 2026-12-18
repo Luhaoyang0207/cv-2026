@@ -2,15 +2,15 @@
 
 ## Current goal
 
-Choose a new homepage direction before changing the site.
+Keep concept C as the sole direction for the redesign.
 
 ## Changes and decisions
 
-Added static Norwegian desktop concepts in `docs/concepts/index.html` with `portrait.png` and checked Chrome previews `a.png`, `b.png`, `c.png` at 1280 × 800. A emphasizes portraiture, B technical experience, C a conceptual device-to-cloud illustration. No direction selected. Website code and CV untouched.
+Added static Norwegian desktop concepts in `docs/concepts/index.html` with `portrait.png` and checked Chrome previews `a.png`, `b.png`, `c.png` at 1280 × 800. A emphasizes portraiture, B technical experience, C a conceptual device-to-cloud illustration. The preview defaults to C. A and B remain archived. See docs/DECISIONS.md. Website code and CV untouched.
 
 ## Blockers and next step
 
-Await user preference. Controls are illustrative. Check local edits in the existing React worktree before implementation. The plan below is historical and has already been implemented there.
+Next, refine C for mobile and desktop. Controls are illustrative. Check local edits in the existing React worktree before implementation. The plan below is historical and has already been implemented there.
 
 ## Previous handoff
 
