@@ -2,6 +2,20 @@
 
 ## Current goal
 
+Choose a new homepage direction before changing the site.
+
+## Changes and decisions
+
+Added static Norwegian desktop concepts in `docs/concepts/index.html` with `portrait.png` and checked Chrome previews `a.png`, `b.png`, `c.png` at 1280 × 800. A emphasizes portraiture, B technical experience, C a conceptual device-to-cloud illustration. No direction selected. Website code and CV untouched.
+
+## Blockers and next step
+
+Await user preference. Controls are illustrative. Check local edits in the existing React worktree before implementation. The plan below is historical and has already been implemented there.
+
+## Previous handoff
+
+## Current goal
+
 Rebuild the existing CV website from the latest `Haoyang Lu (CV).pdf` using the supplied high-contrast portfolio blueprint, with Norwegian/English content and three replaceable project slots.
 
 ## What changed
@@ -40,3 +54,4 @@ The user-modified `Haoyang Lu (CV).pdf` was inspected but not changed by this ta
 ## Next recommended task
 
 Execute `docs/superpowers/plans/2026-07-31-high-contrast-portfolio.md` task by task. Keep the user-modified PDF unstaged, run the focused test cycle in every task, and use either the subagent-driven or inline execution workflow selected by the user.
+
