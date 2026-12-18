@@ -1,87 +1,51 @@
-import { ArrowDown, ArrowUpRight, MapPin } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { useMemo, useState } from 'react';
-import portraitUrl from '../assets/haoyang-lu-portrait.png';
-import type { PortfolioContent } from '../types/portfolio';
-import { ScrambleText } from './ScrambleText';
+import type { Locale, PortfolioContent } from '../types/portfolio';
 
-export interface HeroProps {
+interface HeroProps {
   content: PortfolioContent['hero'];
   resumeUrl: string;
   reducedMotion: boolean;
+  locale: Locale;
 }
 
-const rotatingWords = ['PURPOSE', 'IMPACT', 'INTENT'];
-
-export function Hero({ content, resumeUrl, reducedMotion }: HeroProps) {
-  const [portraitFailed, setPortraitFailed] = useState(false);
-  const biographyCharacters = useMemo(() => [...content.biography], [content.biography]);
-
+function Diagram({ no }: { no: boolean }) {
   return (
-    <section className="hero-section relative isolate flex min-h-[calc(100svh-73px)] overflow-hidden" aria-labelledby="hero-title">
-      <div className="hero-portrait-layer absolute inset-y-0 right-0 z-10 w-full md:w-[58%]">
-        {portraitFailed ? (
-          <div className="hero-portrait-fallback absolute inset-0 flex items-center justify-center" role="img" aria-label={`${content.name}, ${content.role}`}>
-            HL
-          </div>
-        ) : (
-          <img
-            className={reducedMotion ? 'hero-portrait' : 'hero-portrait hero-portrait-motion'}
-            src={portraitUrl}
-            alt={`${content.name}, ${content.role}`}
-            onError={() => setPortraitFailed(true)}
-          />
-        )}
-      </div>
+    <svg aria-hidden="true" viewBox="0 0 600 520" fill="none" stroke="#b8d3c8" strokeWidth="1.4">
+      <defs><path id="plate" d="M300 0 520 101 300 202 80 101Z"/>
+      <pattern id="lines" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 9 9 0" opacity=".5" stroke="#8db9ad"/></pattern></defs>
+      <path d="M80 140V378M520 140V378M300 40V480" strokeDasharray="4 6"/>
+      <g className="layer" transform="translate(0 278)"><use href="#plate" fill="url(#lines)"/><path d="M80 101v12l220 101 220-101v-12M300 202v12"/></g>
+      <g className="layer" transform="translate(0 158)" stroke="#ffad70"><use href="#plate" fill="#443e37"/><g>{Array.from({ length: 22 }, (_, i) => (
+                <ellipse key={i} cx="300" cy="101" rx={i * 6 + 4} ry={i * 2.7 + 2} />
+              ))}</g></g>
+      <g className="layer" transform="translate(0 38)"><use href="#plate" fill="#254853"/><path d="M145 139 292 71 455 145M186 157 330 91M230 177 375 110M275 198 418 132"/></g>
+      <g fill="#ffad70" stroke="none"><circle cx="300" cy="240" r="6"/><circle cx="80" cy="259" r="6"/><circle cx="520" cy="259" r="6"/></g>
+      <g fontFamily="Consolas" fontSize="15" fill="#faf2da" stroke="none"><text x="403" y="63">03 / {no ? 'MOBILAPP' : 'APP'}</text><text x="6" y="244">02 / {no ? 'SKY' : 'CLOUD'}</text><text x="399" y="474">01 / {no ? 'ENHET' : 'DEVICE'}</text></g>
+    </svg>
+  );
+}
 
-      <div className="hero-content-layer pointer-events-none relative z-20 mx-auto flex w-full max-w-7xl items-center px-6 py-20 sm:px-10 lg:px-14">
-        <div className="hero-content pointer-events-auto max-w-5xl">
-          <p className="mb-6 font-mono text-xs uppercase tracking-[0.24em] text-acid sm:text-sm">{content.eyebrow}</p>
-          <h1 id="hero-title" className="sr-only">{content.name}</h1>
-          <h2 className="hero-headline" aria-label={content.role}>
-            <span className="hero-outline">CODE WITH</span>
-            <span className="hero-keyword">
-              <ScrambleText words={rotatingWords} interval={4000} reducedMotion={reducedMotion} />
-            </span>
-          </h2>
-
-          {reducedMotion ? (
-            <p className="hero-biography">{content.biography}</p>
-          ) : (
-            <motion.p className="hero-biography" aria-label={content.biography}>
-              {biographyCharacters.map((character, index) => (
-                <motion.span
-                  key={`${character}-${index}`}
-                  aria-hidden="true"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: [0, 1, 1], y: [8, 0, 0] }}
-                  transition={{ duration: 0.6, delay: index * 0.022, repeat: Infinity, repeatDelay: 6.4 }}
-                >
-                  {character}
-                </motion.span>
-              ))}
-            </motion.p>
-          )}
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a className="hero-primary-action" href={resumeUrl}>
-              {content.resume} <ArrowDown aria-hidden="true" size={18} />
-            </a>
-            <a className="hero-secondary-action" href="#projects">
-              {content.projects} <ArrowUpRight aria-hidden="true" size={18} />
-            </a>
-          </div>
-
-          <p className="mt-8 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-white/60">
-            <MapPin aria-hidden="true" size={15} />
-            {content.location}
+export function Hero({ content, resumeUrl, reducedMotion, locale }: HeroProps) {
+  const no = locale === 'no';
+  return (
+    <section className="engineering" aria-labelledby="hero-title">
+      <div className="intro">
+        <div>
+          <h1 id="hero-title">{content.role}<span aria-hidden="true">　/　{no ? 'Norge' : 'Norway'}</span></h1>
+          <p className="headline">
+            {no ? 'Fra enhet' : 'From device'}<br />
+            {no ? 'til' : 'to'} <i>{no ? 'sky.' : 'cloud.'}</i>
           </p>
+          <p className="bio">{content.biography}</p>
+          <div className="actions">
+            <a href="#projects">{content.projects} <span aria-hidden="true">↓</span></a>
+            <a href={resumeUrl}>{content.resume} <span aria-hidden="true">↘</span></a>
+          </div>
+        </div>
+        <div className={reducedMotion ? undefined : 'animated-diagram'}>
+          <Diagram no={no} />
         </div>
       </div>
-
-      <div className={reducedMotion ? 'hero-marquee pointer-events-none' : 'hero-marquee hero-marquee-motion pointer-events-none'} aria-hidden="true">
-        <div>HAOYANG LU // FULLSTACK DEVELOPER // OSLO // &nbsp; HAOYANG LU // FULLSTACK DEVELOPER // OSLO //</div>
-      </div>
+      <div className="legend"><span>Oslo — Langesund</span><b aria-hidden="true">✳</b>{content.eyebrow}</div>
     </section>
   );
 }

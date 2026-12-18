@@ -1,10 +1,8 @@
 import resumeUrl from '../Haoyang Lu (CV).pdf?url';
 import portraitUrl from './assets/haoyang-lu-portrait.png';
 import { Header } from './components/Header';
-import { FooterMarquee } from './components/FooterMarquee';
 import { Hero } from './components/Hero';
 import { InfoDrawer } from './components/InfoDrawer';
-import { ParticleBackground } from './components/ParticleBackground';
 import { ExperienceSection } from './components/ExperienceSection';
 import { ProfileDetails } from './components/ProfileDetails';
 import { ProjectSection } from './components/ProjectSection';
@@ -49,7 +47,6 @@ export default function App() {
 
   return (
     <>
-      <ParticleBackground reducedMotion={reducedMotion} />
       <Header
         content={content}
         locale={locale}
@@ -59,7 +56,7 @@ export default function App() {
         contactTriggerRef={headerContactTriggerRef}
       />
       <main id="top">
-        <Hero content={content.hero} resumeUrl={resumeUrl} reducedMotion={reducedMotion} />
+        <Hero locale={locale} content={content.hero} resumeUrl={resumeUrl} reducedMotion={reducedMotion} />
         <ProjectSection content={content.projects} reducedMotion={reducedMotion} />
         <ExperienceSection content={content.experience} title={content.navigation.experience} reducedMotion={reducedMotion} />
         <ProfileDetails
@@ -70,7 +67,7 @@ export default function App() {
         />
         <section id="contact" className="contact-band" aria-labelledby="contact-band-title">
           <div>
-            <p className="section-eyebrow">CONTACT</p>
+            <img className="contact-portrait" src={portraitUrl} alt={`${content.hero.name}, ${content.hero.role}`} />
             <h2 id="contact-band-title">{content.contact.title}</h2>
             <p>{content.contact.intro}</p>
           </div>
@@ -82,7 +79,6 @@ export default function App() {
           </div>
         </section>
       </main>
-      <FooterMarquee text={content.footer} reducedMotion={reducedMotion} />
       <InfoDrawer
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
