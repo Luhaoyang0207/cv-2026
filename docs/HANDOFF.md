@@ -6,7 +6,7 @@ Concept C is implemented on main. Continue adding real bilingual project notes.
 
 ## Changes and decisions
 
-- Hero.tsx, portfolio.ts and projects.ts now highlight Discord automation, web services and mobile work. Added bilingual project descriptions from sibling spark-bot and acc-rental (assumed AVD Rental), without private links. Updated Hero and ProjectSection tests.
+- Keep both hero biographies in src/data/portfolio.ts focused on frontend/backend experience and solving practical problems with code. Keep specific examples in projects.ts. Added bilingual project descriptions from sibling spark-bot and acc-rental (assumed AVD Rental), without private links. Updated Hero and ProjectSection tests.
 
 - Hero.tsx and index.css replace the legend star with inline Claude, Gemini and ChatGPT marks in that order.
 
