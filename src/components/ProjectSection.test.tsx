@@ -10,9 +10,15 @@ afterEach(cleanup);
 it('keeps the expanded log open across language changes', async () => {
   const user = userEvent.setup();
   const { rerender } = render(<ProjectSection locale="no" content={portfolioContent.no.projects} />);
+  await user.click(screen.getByText('Spark Bot'));
+  expect(screen.getByText(/talerom/)).toBeVisible();
+  await user.click(screen.getByText('AVD Rental'));
+  expect(screen.getByText(/depositum/)).toBeVisible();
   await user.click(screen.getByText('Denne nettsiden'));
   expect(screen.getByText('Prosjektlogg')).toBeVisible();
   rerender(<ProjectSection locale="en" content={portfolioContent.en.projects} />);
+  expect(screen.getByText(/voice channel/)).toBeVisible();
+  expect(screen.getByText(/active rentals/)).toBeVisible();
   expect(screen.getByText('Project log')).toBeVisible();
   await user.click(screen.getByText('This website'));
   expect(screen.getByText('Project log')).not.toBeVisible();

@@ -6,6 +6,8 @@ Concept C is implemented on main. Continue adding real bilingual project notes.
 
 ## Changes and decisions
 
+- Hero.tsx, portfolio.ts and projects.ts now highlight Discord automation, web services and mobile work. Added bilingual project descriptions from sibling spark-bot and acc-rental (assumed AVD Rental), without private links. Updated Hero and ProjectSection tests.
+
 - Hero.tsx and index.css replace the legend star with inline Claude, Gemini and ChatGPT marks in that order.
 
 - Merged the committed React baseline. Left the separate worktree and modified CV untouched.
@@ -21,7 +23,7 @@ Run `npm ci`, `npm run dev`, `npm run test:run`, `npm run build`. Local Chrome p
 
 ## Next step
 
-Add a second project when source material is available. No deployment performed. The latest user-supplied OneDrive CV (SHA-256 prefix 325BAD3A) replaces the earlier local copy. Updated src/data/portfolio.ts and portfolio.test.ts in both languages. Keep single month/year labels as supplied. The prior uncommitted CV is backed up locally in tmp/pdfs/CV-B710DD07.pdf.
+Append verified updates to Spark Bot and AVD Rental when available. No deployment performed. The latest user-supplied OneDrive CV (SHA-256 prefix 325BAD3A) replaces the earlier local copy. Updated src/data/portfolio.ts and portfolio.test.ts in both languages. Keep single month/year labels as supplied. The prior uncommitted CV is backed up locally in tmp/pdfs/CV-B710DD07.pdf.
 
 ## Historical notes
 
