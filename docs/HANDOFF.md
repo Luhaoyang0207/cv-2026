@@ -10,7 +10,7 @@ Added static Norwegian desktop concepts in `docs/concepts/index.html` with `port
 
 ## Blockers and next step
 
-Next, refine C for mobile and desktop. Controls are illustrative. Check local edits in the existing React worktree before implementation. The plan below is historical and has already been implemented there.
+Added generated comparison images `docs/concepts/d.png` (industrial controls) and `docs/concepts/e.png` (brutalist circuit board). C remains the default pending feedback. No blockers. Controls are illustrative. Check local edits in the existing React worktree before implementation. The plan below is historical and has already been implemented there.
 
 ## Previous handoff
 
