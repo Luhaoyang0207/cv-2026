@@ -24,3 +24,7 @@ Concept C uses an inline responsive SVG with reduced-motion handling. Replace th
 ## 2026-12-18 - GitHub Pages production source
 
 Serve compiled Vite assets from the root of gh-pages, replacing the legacy main-root static site. Use /cv-2026/ as the production base. Keep the default local build at / for preview. Pushing main alone does not release the site.
+
+## Project reports
+
+Use #projects/<id> for report links so GitHub Pages can serve a direct visit or reload without rewrite rules. Keep bilingual report sections separate from the dated log.

@@ -14,7 +14,7 @@ Concept C is implemented on main. Continue adding real bilingual project notes.
 
 - Merged the committed React baseline. Left the separate worktree and modified CV untouched.
 - Updated index.html, src/App.tsx, Header, Hero, index.css and portfolio data. The SVG replaces the particle hero. Portrait moved to contact.
-- Updated ProjectSection, types and tests. src/data/projects.ts holds the portfolio case study. Native details keep the open state across locale changes.
+- Updated ProjectSection, types and tests. src/data/projects.ts holds the portfolio case study. ProjectSection now links to standalone #projects/<id> reports via App.tsx. Edit sections in src/data/projects.ts with bilingual heading and body fields (see src/types/portfolio.ts). ProjectSection.test.tsx covers routing and language. Styling in src/index.css. Report drafts await review and deployment.
 - Repaired package-lock.json and scoped Vitest to src in vite.config.ts to avoid duplicate worktree suites.
 
 ## Updating projects

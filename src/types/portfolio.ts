@@ -5,6 +5,7 @@ export interface Project {
   id: string;
   title: Translation;
   description: Translation;
+  sections: Array<{ heading: Translation; body: Translation }>;
   technologies: string[];
   updates: Array<{ date: string; text: Translation }>;
   href?: string;
